@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Weiyang Jin — Ph.D. Student at IDS (HKU-MMLab). Research in world models, multimodal generation, and visual intelligence.">
+    <title>Weiyang Jin — HKU-MMLab</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2317152d'/%3E%3Crect x='2' y='2' width='10' height='2' fill='%2304d9ed'/%3E%3Crect x='20' y='28' width='10' height='2' fill='%23ff2b9f'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='700' font-size='13' fill='%2369e5f3'%3EWJ%3C/text%3E%3C/svg%3E">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('wj-theme');
+                document.documentElement.dataset.theme = (saved === 'dark' || saved === 'light') ? saved : 'light';
+            } catch (e) {
+                document.documentElement.dataset.theme = 'light';
+            }
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="content/archive-home.css?v=3">
+</head>
+<body>
+    <!-- Ambient LMMs-Lab Signal Sea, gradient veil, and subtle CRT glass -->
+    <canvas id="cyberspace" aria-hidden="true"></canvas>
+    <div class="ar-veil" aria-hidden="true"></div>
+    <div class="ar-page-crt" aria-hidden="true"><i></i></div>
+
+    <!-- Reusable crisp SVG symbols (1.5px square-cap line & brand icons) -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+        <symbol id="ic-pdf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+            <path d="M14 2H6v20h12V8z"/><path d="M14 2v6h4"/><path d="M9 13h6"/><path d="M9 17h4"/>
+        </symbol>
+        <symbol id="ic-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+            <circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13 13 0 0 1 0 18a13 13 0 0 1 0-18"/>
+        </symbol>
+        <symbol id="ic-github" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.16v3.2c0 .31.21.67.8.55A11.5 11.5 0 0 0 12 .5Z"/>
+        </symbol>
+        <symbol id="ic-x" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </symbol>
+        <symbol id="ic-star" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.4l2.9 5.88 6.5.94-4.7 4.58 1.11 6.47L12 17.22l-5.81 3.05 1.11-6.47-4.7-4.58 6.5-.94z"/>
+        </symbol>
+        <symbol id="ic-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+            <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
+        </symbol>
+        <symbol id="ic-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+            <rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/>
+        </symbol>
+        <symbol id="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/>
+        </symbol>
+        <symbol id="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square">
+            <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/>
+        </symbol>
+    </svg>
+
+    <div class="ar-page">
+        <!-- Masthead -->
+        <header class="ar-masthead">
+            <div class="ar-wrap ar-masthead-inner">
+                <div class="ar-masthead-left">
+                    <a href="#top" class="ar-brand" aria-label="Weiyang Jin Homepage">
+                        <span class="ar-monogram" aria-hidden="true">WJ</span>
+                        <span class="ar-brand-text">
+                            <span class="ar-brand-name">WEIYANG JIN</span>
+                            <span class="ar-brand-sub">HKU · MMLAB</span>
+                        </span>
+                    </a>
+                    <nav class="ar-nav" aria-label="Primary navigation">
+                        <a href="#updates" class="ar-nav-link">Updates</a>
+                        <a href="#publications" class="ar-nav-link">Research</a>
+                        <a href="#open-source" class="ar-nav-link">Open Source</a>
+                        <a href="#experience" class="ar-nav-link">Experience</a>
+                        <a href="#service" class="ar-nav-link">Talks &amp; Service</a>
+                    </nav>
+                </div>
+
+                <div class="ar-masthead-right">
+                    <div class="ar-social">
+                        <a href="https://github.com/WayneJin0918/" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                            <svg width="17" height="17"><use href="#ic-github"/></svg>
+                        </a>
+                        <a href="https://x.com/JinWeiyang18434" target="_blank" rel="noopener noreferrer" aria-label="Twitter / X" title="Twitter / X">
+                            <svg width="15" height="15"><use href="#ic-x"/></svg>
+                        </a>
+                    </div>
+                    <button type="button" class="ar-theme" id="theme-toggle" aria-label="Switch color theme" title="Toggle Pearl / Midnight theme">
+                        <svg class="ar-theme-sun" width="18" height="18"><use href="#ic-sun"/></svg>
+                        <svg class="ar-theme-moon" width="18" height="18"><use href="#ic-moon"/></svg>
+                    </button>
+                    <button type="button" class="ar-menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu">
+                        <i></i><i></i><i></i>
+                    </button>
+                </div>
+            </div>
+
+            <nav class="ar-menu" id="mobile-menu" hidden aria-label="Mobile navigation">
+                <a href="#updates" class="ar-menu-link">Updates &amp; Blog <span aria-hidden="true">↗</span></a>
+                <a href="#publications" class="ar-menu-link">Selected Research <span aria-hidden="true">↗</span></a>
+                <a href="#open-source" class="ar-menu-link">Open-Source Projects <span aria-hidden="true">↗</span></a>
+                <a href="#experience" class="ar-menu-link">Experience <span aria-hidden="true">↗</span></a>
+                <a href="#service" class="ar-menu-link">Talks &amp; Service <span aria-hidden="true">↗</span></a>
+            </nav>
+        </header>
+
+        <main id="top">
+            <!-- Hero Section -->
+            <section class="ar-wrap ar-hero">
+                <div>
+                    <p class="ar-kicker">Ph.D. Student · IDS (HKU-MMLab) · Hong Kong SAR</p>
+                    <h1 class="ar-h1">Weiyang Jin</h1>
+                    <p class="ar-leave-notice"><strong>ON LEAVE</strong> — Currently on medical leave due to illness.</p>
+                    <p class="ar-tagline">Building visual intelligence via <em>representation &amp; self-evolution.</em></p>
+
+                    <div class="ar-plate ar-hero-note">
+                        <div class="ar-hero-note-head">
+                            <p class="ar-hero-note-title">Biography</p>
+                            <span class="ar-meta">ON LEAVE · THE UNIVERSITY OF HONG KONG</span>
+                        </div>
+                        <p class="ar-copy">
+                            I am a Ph.D. student at <strong>IDS (MMLab), The University of Hong Kong</strong> since November 2025, supervised by <a href="https://xh-liu.github.io/" target="_blank" rel="noopener noreferrer">Prof. Xihui Liu</a>, and am currently <strong>on leave</strong> due to illness. I am also fortunate to be collaborating with <a href="https://www.sainingxie.com/" target="_blank" rel="noopener noreferrer">Prof. Saining Xie</a>. My research interests lie in machine learning, with a particular focus on how to build visual intelligence via representation and self-evolution.
+                        </p>
+                        <a href="mailto:wayneyjin@gmail.com" class="ar-hero-email">
+                            <svg width="14" height="14"><use href="#ic-mail"/></svg>
+                            <span>wayneyjin@gmail.com</span>
+                        </a>
+                    </div>
+
+                    <div class="ar-actions">
+                        <a href="https://github.com/WayneJin0918/" target="_blank" rel="noopener noreferrer" class="ar-link">GitHub <span class="ar-arrow" aria-hidden="true">↗</span></a>
+                        <a href="https://x.com/JinWeiyang18434" target="_blank" rel="noopener noreferrer" class="ar-link">Twitter/X <span class="ar-arrow" aria-hidden="true">↗</span></a>
+                        <a href="https://www.xiaohongshu.com/user/profile/647957f30000000011003aab" target="_blank" rel="noopener noreferrer" class="ar-link">小红书 <span class="ar-arrow" aria-hidden="true">↗</span></a>
+                        <a href="#blog" class="ar-link">Blog <span class="ar-arrow" aria-hidden="true">↗</span></a>
+                    </div>
+                </div>
+
+                <div class="ar-hero-side">
+                    <div class="ar-panel">
+                        <div class="ar-screen ar-screen--square">
+                            <div class="ar-screen-media">
+                                <img src="content/images/cyber_avatar.webp?v=5" alt="Weiyang Jin — original avatar with cyberpunk sunglasses" onerror="this.src='content/images/photo.jpg'">
+                            </div>
+                            <span class="ar-capture" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                            <span class="ar-barcode" aria-hidden="true"></span>
+                        </div>
+                    </div>
+                    <div class="ar-hero-caption">
+                        <span class="ar-status-dot"><strong>ON LEAVE</strong> · DUE TO ILLNESS</span>
+                        <span>ID // WAYNEJIN0918</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 01: Updates & Blog -->
+            <section id="updates" class="ar-wrap ar-section">
+                <header class="ar-section-head">
+                    <h2 class="ar-h2">Updates &amp; Writing</h2>
+                    <nav class="ar-rail" aria-label="Section index">
+                        <a href="#updates" class="on" title="Updates &amp; Writing" aria-label="Updates &amp; Writing"></a>
+                        <a href="#publications" title="Selected Research" aria-label="Selected Research"></a>
+                        <a href="#open-source" title="Open-Source Projects" aria-label="Open-Source Projects"></a>
+                        <a href="#experience" title="Experience" aria-label="Experience"></a>
+                        <a href="#service" title="Talks &amp; Service" aria-label="Talks &amp; Service"></a>
+                    </nav>
+                </header>
+
+                <div class="updates-grid">
+                    <div class="ar-plate news-plate">
+                        <div class="panel-header-bar">
+                            <span class="panel-label">News Log</span>
+                            <span class="ar-meta">15 ENTRIES · 2025—2026</span>
+                        </div>
+                        <ul class="news-list">
+                            <li class="news-item"><span class="news-date">2026/12</span><span>New blog post: <a href="https://waynejin0918.github.io/control-last-bullet-blog/" target="_blank" rel="noopener noreferrer">Control Is the Last Bullet Killing Conditioned Video World Models</a>.</span></li>
+                            <li class="news-item"><span class="news-date">2026/12</span><span><strong>Echo-RoboWorld</strong> released: <a href="https://arxiv.org/abs/2612.18985" target="_blank" rel="noopener noreferrer">Action-Conditioned Video World Model as a Generalist Robotic Data Platform</a> (<a href="https://waynejin0918.github.io/echo-roboworld-page/" target="_blank" rel="noopener noreferrer">project</a>, <a href="https://github.com/WayneJin0918/Echo-RoboWorld" target="_blank" rel="noopener noreferrer">code</a>).</span></li>
+                            <li class="news-item"><span class="news-date">2026/11</span><span><strong>OpenWAM</strong> received the <strong>CoRL 2026 TAE Best Paper Award</strong>.</span></li>
+                            <li class="news-item"><span class="news-date">2026/10</span><span><strong>MIST</strong> released: <a href="https://arxiv.org/abs/2610.23542" target="_blank" rel="noopener noreferrer">Execution Before Memory</a> (<a href="https://hku-mmlab.github.io/MIST/" target="_blank" rel="noopener noreferrer">project</a>, <a href="https://github.com/HKU-MMLab/MIST" target="_blank" rel="noopener noreferrer">code</a>).</span></li>
+                            <li class="news-item"><span class="news-date">2026/09</span><span><strong>OpenWAM</strong> technical report released on <a href="https://arxiv.org/abs/2609.07398" target="_blank" rel="noopener noreferrer">arXiv</a>, with an <a href="https://github.com/OpenWAM-Official/OpenWAM" target="_blank" rel="noopener noreferrer">open research stack</a>.</span></li>
+                            <li class="news-item"><span class="news-date">2026/09</span><span>Invited talk at <strong><a href="https://amap-cvlab.github.io/index.zh.html" target="_blank" rel="noopener noreferrer">Amap, Alibaba</a></strong>, hosted by Dr. <a href="https://yilunchen.com/about/" target="_blank" rel="noopener noreferrer">Yilun Chen</a>.</span></li>
+                            <li class="news-item"><span class="news-date">2026/08</span><span>New blog post: <a href="https://waynejin0918.github.io/how-far-native-ar-video/" target="_blank" rel="noopener noreferrer">How Far Are We from a Native Autoregressive Video Model?</a></span></li>
+                            <li class="news-item"><span class="news-date">2026/08</span><span><strong>EchoWM</strong> and <strong>JoyAI-Echo-1.5</strong> released: <a href="https://arxiv.org/abs/2608.23189" target="_blank" rel="noopener noreferrer">world-model paper</a> and <a href="https://arxiv.org/abs/2608.23383" target="_blank" rel="noopener noreferrer">technical report</a>.</span></li>
+                            <li class="news-item"><span class="news-date">2026/08</span><span><strong>UniSandBox</strong> accepted to <strong>EMNLP 2026</strong> Main.</span></li>
+                            <li class="news-item"><span class="news-date">2026/07</span><span><strong>SRUM</strong> accepted to <strong>ECCV 2026</strong>.</span></li>
+                            <li class="news-item"><span class="news-date">2026/05</span><span><strong>WISE</strong> accepted to <strong>ICML 2026</strong> (<a href="https://github.com/PKU-YuanGroup/WISE#-news" target="_blank" rel="noopener noreferrer">announcement</a>).</span></li>
+                            <li class="news-item"><span class="news-date">2026/02</span><span><strong>UniVerse</strong> accepted to <strong>CVPR 2026</strong>.</span></li>
+                            <li class="news-item"><span class="news-date">2025/11</span><span>Joined <strong>Echo Team @ Joy Future Academy</strong> as a research intern.</span></li>
+                            <li class="news-item"><span class="news-date">2025/11</span><span>Started my Ph.D. at <a href="https://mmlab.hk/" target="_blank" rel="noopener noreferrer">HKU-MMLab</a>, supervised by Prof. <a href="https://xh-liu.github.io/" target="_blank" rel="noopener noreferrer">Xihui Liu</a>.</span></li>
+                            <li class="news-item"><span class="news-date">2025/10</span><span>Invited talk at <strong>SLAI</strong>, hosted by Prof. <a href="https://sse.cuhk.edu.cn/en/faculty/hanxiaoguang" target="_blank" rel="noopener noreferrer">Xiaoguang Han</a>.</span></li>
+                        </ul>
+                    </div>
+
+                    <div id="blog" class="ar-panel ar-panel--sm ar-card blog-card">
+                        <div class="blog-card-body">
+                            <div class="panel-header-bar">
+                                <span class="panel-label">Blog &amp; Notes</span>
+                                <span class="ar-meta">02 POSTS</span>
+                            </div>
+
+                            <article class="blog-entry">
+                                <div class="blog-entry-meta">
+                                    <span style="display:inline-flex;align-items:center;gap:10px;">
+                                        <span class="ar-tag ar-tag--role">New</span>
+                                        <span class="blog-views">
+                                            <svg width="13" height="13"><use href="#ic-eye"/></svg>
+                                            <span data-views="get" data-views-key="control-last-bullet" data-views-label="views">— views</span>
+                                        </span>
+                                    </span>
+                                    <span class="ar-meta">18 DEC 2026</span>
+                                </div>
+                                <h3 class="blog-card-title">
+                                    <a href="https://waynejin0918.github.io/control-last-bullet-blog/" target="_blank" rel="noopener noreferrer">
+                                        Control Is the Last Bullet Killing Conditioned Video World Models
+                                    </a>
+                                </h3>
+                                <p class="blog-entry-desc">
+                                    Written after Echo-RoboWorld: why conditioned video world models stall on control, and how Code Video and Code World Models resolve it.
+                                </p>
+                                <div class="blog-card-foot">
+                                    <span class="ar-meta">EMBODIED WORLD MODELS</span>
+                                    <a href="https://waynejin0918.github.io/control-last-bullet-blog/" target="_blank" rel="noopener noreferrer" class="ar-link ar-link--accent" style="padding:2px 0;font-size:13px;">
+                                        Read note <span class="ar-arrow" aria-hidden="true">↗</span>
+                                    </a>
+                                </div>
+                            </article>
+
+                            <article class="blog-entry">
+                                <div class="blog-entry-meta">
+                                    <span class="blog-views">
+                                        <svg width="13" height="13"><use href="#ic-eye"/></svg>
+                                        <span data-views="get" data-views-key="native-ar-video-v2" data-views-label="views">— views</span>
+                                    </span>
+                                    <span class="ar-meta">31 AUG 2026</span>
+                                </div>
+                                <h3 class="blog-card-title">
+                                    <a href="https://waynejin0918.github.io/how-far-native-ar-video/" target="_blank" rel="noopener noreferrer">
+                                        How Far Are We from a Native Autoregressive Video Model?
+                                    </a>
+                                </h3>
+                                <p class="blog-entry-desc">
+                                    A note on what native autoregression should mean for video, and how far current stacks still are from that definition.
+                                </p>
+                                <div class="blog-card-foot">
+                                    <span class="ar-meta">VIDEO MODELS</span>
+                                    <a href="https://waynejin0918.github.io/how-far-native-ar-video/" target="_blank" rel="noopener noreferrer" class="ar-link ar-link--accent" style="padding:2px 0;font-size:13px;">
+                                        Read note <span class="ar-arrow" aria-hidden="true">↗</span>
+                                    </a>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 02: Selected Research -->
+            <section id="publications" class="ar-wrap ar-section">
+                <header class="ar-section-head">
+                    <h2 class="ar-h2">Selected Research</h2>
+                    <nav class="ar-rail" aria-label="Section index">
+                        <a href="#updates" title="Updates &amp; Writing" aria-label="Updates &amp; Writing"></a>
+                        <a href="#publications" class="on" title="Selected Research" aria-label="Selected Research"></a>
+                        <a href="#open-source" title="Open-Source Projects" aria-label="Open-Source Projects"></a>
+                        <a href="#experience" title="Experience" aria-label="Experience"></a>
+                        <a href="#service" title="Talks &amp; Service" aria-label="Talks &amp; Service"></a>
+                    </nav>
+                </header>
+
+                <div class="section-subbar">
+                    <div class="ar-tabs" role="tablist" aria-label="Filter research by category">
+                        <button type="button" class="ar-tab" role="tab" aria-selected="true" data-filter="all">All <span class="ar-tab-count">13</span></button>
+                        <button type="button" class="ar-tab" role="tab" aria-selected="false" data-filter="world">World Model <span class="ar-tab-count">04</span></button>
+                        <button type="button" class="ar-tab" role="tab" aria-selected="false" data-filter="gen">Generative Models <span class="ar-tab-count">04</span></button>
+                        <button type="button" class="ar-tab" role="tab" aria-selected="false" data-filter="foundation">Foundation Models <span class="ar-tab-count">01</span></button>
+                        <button type="button" class="ar-tab" role="tab" aria-selected="false" data-filter="reports">Technical Reports <span class="ar-tab-count">04</span></button>
+                    </div>
+                    <span class="ar-meta">*: Equal Contribution · †: Corresponding · ‡: Project Leader</span>
+                </div>
+
+                <!-- Group: World Model -->
+                <div class="research-group" id="group-world" data-group="world">
+                    <div class="group-header">
+                        <span class="group-label">01 // World Model</span>
+                        <span class="group-rule"></span>
+                        <span class="group-count">03 PAPERS</span>
+                    </div>
+                    <div class="pub-stack">
+                        <article class="pub-row">
+                            <div class="ar-screen">
+                                <div class="ar-screen-media">
+                                    <img src="content/images/cyber_echo_roboworld.webp" alt="Echo-RoboWorld — cyberpunk 1-bit illustration" loading="eager">
+                                </div>
+                                <span class="ar-capture" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                                <span class="ar-barcode" aria-hidden="true"></span>
+                            </div>
+                            <div class="pub-body">
+                                <div class="badge-row">
+                                    <span class="ar-tag ar-tag--venue">Under Review</span>
+                                    <span class="ar-tag ar-tag--role">First</span>
+                                    <span class="ar-tag">World Model</span>
+                                </div>
+                                <h3 class="pub-title"><a href="https://arxiv.org/abs/2612.18985" target="_blank" rel="noopener noreferrer">Echo-RoboWorld: Action-Conditioned Video World Model as a Generalist Robotic Data Platform</a></h3>
+                                <div class="pub-authors"><strong>Weiyang Jin</strong>, <span class="others">+ 12 others</span>, Zeyue Xue‡, Nan Duan, Xihui Liu</div>
+                                <div class="pub-affil">The University of Hong Kong / Joy Future Academy, JD</div>
+                                <div class="chip-row">
+                                    <a href="https://arxiv.org/abs/2612.18985" target="_blank" rel="noopener noreferrer" class="ar-chip"><svg><use href="#ic-pdf"/></svg> Paper</a>
+                                    <a href="https://waynejin0918.github.io/echo-roboworld-page/" target="_blank" rel="noopener noreferrer" class="ar-chip"><svg><use href="#ic-globe"/></svg> Project</a>
+                                    <a href="https://github.com/WayneJin0918/Echo-RoboWorld" target="_blank" rel="noopener noreferrer" class="ar-chip"><svg><use href="#ic-github"/></svg> Code <span class="github-stars" data-repo="WayneJin0918/Echo-RoboWorld"><svg class="star-icon" width="11" height="11"><use href="#ic-star"/></svg> 10</span></a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="pub-row">
+                            <div class="ar-screen">
+                                <div class="ar-screen-media">
+                                    <img src="content/images/cyber_mist.webp" alt="MIST — cyberpunk 1-bit illustration" loading="eager" onerror="this.src='content/images/mist_teaser.png'">
+                                </div>
+                                <span class="ar-capture" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                                <span class="ar-barcode" aria-hidden="true"></span>
+                            </div>
+                            <div class="pub-body">
+                                <div class="badge-row">
+                                    <span class="ar-tag ar-tag--venue">Under Review</span>
+                                    <span class="ar-tag ar-tag--role">First</span>
+                                    <span class="ar-tag">World Model</span>
+                                </div>
+                                <h3 class="pub-title"><a href="https://arxiv.org/abs/2610.23542" target="_blank" rel="noopener noreferrer">Execution Before Memory: Diagnosing Memory Failures in Video World Models</a></h3>
+                                <div class="pub-authors"><strong>Weiyang Jin</strong>, Jiwen Yu, Sihan Xu, Yuwei Niu, Xihui Liu</div>
+                                <div class="pub-affil">The University of Hong Kong</div>
+                                <div class="chip-row">
+                                    <a href="https://arxiv.org/abs/2610.23542" target="_blank" rel="noopener noreferrer" class="ar-chip"><svg><use href="#ic-pdf"/></svg> Paper</a>
+                                    <a href="https://hku-mmlab.github.io/MIST/" target="_blank" rel="noopener noreferrer" class="ar-chip"><svg><use href="#ic-globe"/></svg> Project</a>
+                                    <a href="https://github.com/HKU-MMLab/MIST" target="_blank" rel="noopener noreferrer" class="ar-chip"><svg><use href="#ic-github"/></svg> Code <span class="github-stars" data-repo="HKU-MMLab/MIST"><svg class="star-icon" width="11" height="11"><use href="#ic-star"/></svg> 12</span></a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="pub-row">
+                            <div class="ar-screen">
+                                <div class="ar-screen-media">
+                                    <img src="content/images/cyber_echowm.webp" alt="EchoWM — cyberpunk 1-bit illustration" loading="eager" onerror="this.src='content/images/echo_wm_official.jpg'">
+                                </div>
+                                <span class="ar-capture" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                                <span class="ar-barcode" aria-hidden="true"></span>
+                            </div>
+                            <div class="pub-body">
+                                <div class="badge-row">
+                                    <span class="ar-tag ar-tag--venue">Under Review</span>
+                                    <span class="ar-tag ar-tag--role">Equal First</span>
+                                    <span class="ar-tag">World Model</span>
+                                </div>
+                                <h3 class="pub-title"><a href="https://arxiv.org/abs/2608.23189" target="_blank" rel="noopener noreferrer">EchoWM: Open and Enterable Omnimodal World Models</a></h3>
+                                <div class="pub-authors">Songchun Zhang*, Yaowei Li*, Junhao Zhuang*, <strong>Weiyang Jin*</strong>, <span class="others">+ 15 others</span>, Zeyue Xue‡, Anyi Rao†, Nan Duan†</div>
+                                <div class="pub-affil">Echo Team</div>
+                                <div class="chip-row">
+                                    <a href="https://arxiv.org/abs/2608.23189" target="_blank" rel="noopener noreferrer" class="ar-chip"><svg><use href="#ic-pdf"/></svg> Paper</a>
+                                    <a href="https://echo-team-joy-future-academy-jd.github.io/Echo-1.5-Page/wm/" target="_blank" rel="noopener noreferrer" class="ar-chip"><svg><use href="#ic-globe"/></svg> Project</a>
+                                    <a href="https://github.com/jd-opensource/JoyAI-Echo" target="_blank" rel="noopener noreferrer" class="ar-chip"><svg><use href="#ic-github"/></svg> Code <span class="github-stars" data-repo="jd-opensource/JoyAI-Echo"><svg class="star-icon" width="11" height="11"><use href="#ic-star"/></svg> 2,070</span></a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Group: Generative Models -->
+                <div class="research-group" id="group-gen" data-group="gen">
+                    <div class="group-header">
+                        <span class="group-label">02 // Generative Models</span>
+                        <span class="group-rule"></span>
+                        <span class="group-count">04 PAPERS</span>
+                    </div>
+                    <div class="pub-stack">
+                        <article class="pub-row">
+                            <div class="ar-screen">
+                                <div class="ar-screen-media">
+                                    <img src="content/images/cyber_universe.webp" alt="UniVerse — cyberpunk 1-bit illustration" loading="eager" onerror="this.src='content/images/universe.png'">
+                                </div>
+                                <span class="ar-capture" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                                <span class="ar-barcode" aria-hidden="true"></span>
+                            </div>
+                            <div class="pub-body">
+                                <div class="badge-row">
+                                    <span class="ar-tag ar-tag--venue">CVPR 2026</span>
+                                    <span class="ar-tag ar-tag--role">Equal First</span>
+                                </div>
+                                <h3 class="pub-title"><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Sun_UniVerse_Empower_Unified_Generation_with_Reasoning_and_Knowledge_CVPR_2026_paper.html" target="_blank" rel="noopener noreferrer">UniVerse: Empower Unified Generation with Reasoning and Knowledge</a></h3>
+                                <div class="pub-authors">Kaiyue Sun*, <strong>Weiyang Jin*</strong>, <span class="others">+ 6 others</span>, Xihui Liu</div>
+                                <div class="pub-affil">The University of Hong Kong</div>
+                                <div class="chip-row">
+                                    <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Sun_UniVerse_Empower_Unified_Generation_with_Reasoning_and_Knowledge_CVPR_2026_paper.pdf" target="_blank" rel="noopener noreferrer" class="ar-chip"><svg><use href="#ic-pdf"/></svg> Paper</a>
+                                    <a href="https://github.com/KaiyueSun98/UniVerse" target="_blank" rel="noopener noreferrer" class="ar-chip"><svg><use href="#ic-github"/></svg> Code <span class="github-stars" data-repo="KaiyueSun98/UniVerse"><svg class="star-icon" width="11" height="11"><use href="#ic-star"/></svg> 4</span></a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="pub-row">
+                            <div class="ar-screen">
+                                <div class="ar-screen-media">
+                                    <img src="content/images/cyber_wise.webp" alt="WISE — cyberpunk 1-bit illustration" loading="eager" onerror="this.src='content/images/wise_teaser.png'">
+                                </div>
+                                <span class="ar-capture" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                                <span class="ar-barcode" aria-hidden="true"></span>
+                            </div>
+                            <div class="pub-body">
+                                <div class="badge-row">
+                                    <span class="ar-tag ar-tag--venue">ICML 2026</span>
+                                    <span class="ar-tag ar-tag--role">Lead</span>
+                                </div>
+                                <h3 class="pub-title"><a href="https://arxiv.org/abs/2503.07265" target="_blank" rel="noopener noreferrer">WISE: A World Knowledge-Informed Semantic Evaluation for Text-to-Image Generation</a></h3>
+                                <div class="pub-authors">Yuwei Niu*, Munan Ning*, Mengren Zheng, <strong>Weiyang Jin‡</strong>, <span class="others">+ 7 others</span>, Li Yuan</div>
+                                <div class="pub-affil">Peking University / Chongqing University</div>
+                                <div class="chip-row">
+                                    <a href="https://arxiv.org/abs/2503.07265" target="_blank" rel="noopener noreferrer" class="ar-chip"><svg><use href="#ic-pdf"/></svg> Paper</a>
+                                    <a href="https://github.com/PKU-YuanGroup/WISE" target="_blank" rel="noopener noreferrer" class="ar-chip"><svg><use href="#ic-github"/></svg> Code <span class="github-stars" data-repo="PKU-YuanGroup/WISE"><svg class="star-icon" width="11" height="11"><use href="#ic-star"/></svg> 221</span></a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="pub-row">
+                            <div class="ar-screen">
+                                <div class="ar-screen-media">
+                                    <img src="content/images/cyber_srum.webp" alt="SRUM — cyberpunk 1-bit illustration" loading="eager" onerror="this.src='content/images/srum_teaser.png'">
+                                </div>
+                                <span class="ar-capture" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                                <span class="ar-barcode" aria-hidden="true"></span>
+                            </div>
+                            <div class="pub-body">
+                                <div class="badge-row">
+                                    <span class="ar-tag ar-tag--venue">ECCV 2026</span>
+                                    <span class="ar-tag ar-tag--role">First / Equal First</span>
+                                </div>
+                                <h3 class="pub-title"><a href="https://arxiv.org/abs/2510.12784" target="_blank" rel="noopener noreferrer">SRUM: Fine-Grained Self-Rewarding for Unified Multimodal Models</a></h3>
+                                <div class="pub-authors"><strong>Weiyang Jin*</strong>, Yuwei Niu*, Jiaqi Liao, Chengqi Duan, Aoxue Li, Shenghua Gao, Xihui Liu</div>
+                                <div class="pub-affil">HKU MMLab / The University of Hong Kong</div>
+                                <div class="chip-row">
+                                    <a href="https://arxiv.org/abs/2510.12784" target="_blank" rel="noopener noreferrer" class="ar-chip"><svg><use href="#ic-pdf"/></svg> Paper</a>
+                                    <a href="https://github.com/WayneJin0918/SRUM" target="_blank" rel="noopener noreferrer" class="ar-chip"><svg><use href="#ic-github"/></svg> Code <span class="github-stars" data-repo="WayneJin0918/SRUM"><svg class="star-icon" width="11" height="11"><use href="#ic-star"/></svg> 100</span></a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="pub-row">
+                            <div class="ar-screen">
+                                <div class="ar-screen-media">
+                                    <img src="content/images/cyber_unisandbox.webp" alt="UniSandBox — cyberpunk 1-bit illustration" loading="eager" onerror="this.src='content/images/unisandbox.png'">
+                                </div>
+                                <span class="ar-capture" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                                <span class="ar-barcode" aria-hidden="true"></span>
+                            </div>
+                            <div class="pub-body">
+                                <div class="badge-row">
+                                    <span class="ar-tag ar-tag--venue">EMNLP 2026 Main</span>
+                                    <span class="ar-tag ar-tag--role">Equal First</span>
+                                </div>
+                                <h3 class="pub-title"><a href="https://arxiv.org/abs/2511.20561" target="_blank" rel="noopener noreferrer">Does Understanding Inform Generation in Unified Multimodal Models? From Analysis to Path Forward</a></h3>
+                                <div class="pub-authors">Yuwei Niu*, <strong>Weiyang Jin*</strong>, <span class="others">+ 7 others</span>, Li Yuan</div>
+                                <div class="pub-affil">Peking University / Chongqing University</div>
+                                <div class="chip-row">
+                                    <a href="https://arxiv.org/abs/2511.20561" target="_blank" rel="noopener noreferrer" class="ar-chip"><svg><use href="#ic-pdf"/></svg> Paper</a>
+                                    <a href="https://github.com/PKU-YuanGroup/UniSandBox" target="_blank" rel="noopener noreferrer" class="ar-chip"><svg><use href="#ic-github"/></svg> Code <span class="github-stars" data-repo="PKU-YuanGroup/UniSandBox"><svg class="star-icon" width="11" height="11"><use href="#ic-star"/></svg> 62</span></a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Group: Foundation Models -->
+                <div class="research-group" id="group-foundation" data-group="foundation">
+                    <div class="group-header">
+                        <span class="group-label">03 // Foundation Models</span>
+                        <span class="group-rule"></span>
+                        <span class="group-count">01 PAPER</span>
+                    </div>
+                    <div class="pub-stack">
+                        <article class="pub-row">
+                            <div class="ar-screen">
+                                <div class="ar-screen-media">
+                                    <img src="content/images/cyber_nepa.webp" alt="NEPA — cyberpunk 1-bit illustration" loading="eager" onerror="this.src='content/images/nepa.png'">
+                                </div>
+                                <span class="ar-capture" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                                <span class="ar-barcode" aria-hidden="true"></span>
+                            </div>
+                            <div class="pub-body">
+                                <div class="badge-row">
+                                    <span class="ar-tag ar-tag--venue">Under Review</span>
+                                    <span class="ar-tag">Foundation Models</span>
+                                </div>
+                                <h3 class="pub-title"><a href="https://arxiv.org/abs/2512.16922" target="_blank" rel="noopener noreferrer">Next-Embedding Prediction Makes Strong Vision Learners</a></h3>
+                                <div class="pub-authors">Sihan Xu, Ziqiao Ma, Wenhao Chai, Xuweiyi Chen, <strong>Weiyang Jin</strong>, Joyce Chai, Saining Xie, Stella X. Yu</div>
+                                <div class="pub-affil">University of Michigan</div>
+                                <div class="chip-row">
+                                    <a href="https://arxiv.org/abs/2512.16922" target="_blank" rel="noopener noreferrer" class="ar-chip"><svg><use href="#ic-pdf"/></svg> Paper</a>
+                                    <a href="https://github.com/SihanXU/nepa" target="_blank" rel="noopener noreferrer" class="ar-chip"><svg><use href="#ic-github"/></svg> Code <span class="github-stars" data-repo="SihanXU/nepa"><svg class="star-icon" width="11" height="11"><use href="#ic-star"/></svg> 344</span></a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Group: Technical Reports (clean text-only archive cards) -->
+                <div class="research-group" id="group-reports" data-group="reports">
+                    <div class="group-header">
+                        <span class="group-label">04 // Technical Reports</span>
+                        <span class="group-rule"></span>
+                        <span class="group-count">04 REPORTS</span>
+                    </div>
+                    <div class="ar-grid-2">
+                        <article class="ar-panel ar-panel--sm ar-card report-card">
+                            <div class="ar-card-body">
+                                <div class="report-card-top">
+                                    <span class="report-index">TR // 01</span>
+                                    <span class="ar-tag ar-tag--award">CoRL 2026 TAE Best Paper Award</span>
+                                </div>
+                                <h3 class="ar-h4"><a href="https://arxiv.org/abs/2609.07398" target="_blank" rel="noopener noreferrer" class="card-title-link">OpenWAM</a></h3>
+                                <p class="card-desc">Open, modular stack turning world-action pretraining into controlled experiments; OpenWAM-α is pretrained on ~6,400 hours of egocentric human and robot data.</p>
+                                <div class="card-body-foot">
+                                    <div class="chip-row" style="margin-top:0;">
+                                        <a href="https://arxiv.org/abs/2609.07398" target="_blank" rel="noopener noreferrer" class="ar-chip"><svg><use href="#ic-pdf"/></svg> Paper</a>
+                                        <a href="https://openwam-official.github.io" target="_blank" rel="noopener noreferrer" class="ar-chip"><svg><use href="#ic-globe"/></svg> Project</a>
+                                        <a href="https://github.com/OpenWAM-Official/OpenWAM" target="_blank" rel="noopener noreferrer" class="ar-chip"><svg><use href="#ic-github"/></svg> Code <span class="github-stars" data-repo="OpenWAM-Official/OpenWAM"><svg class="star-icon" width="11" height="11"><use href="#ic-star"/></svg> 1,159</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="ar-panel ar-panel--sm ar-card report-card">
+                            <div class="ar-card-body">
+                                <div class="report-card-top">
+                                    <span class="report-index">TR // 02</span>
+                                    <span class="ar-tag ar-tag--venue">Tech Report</span>
+                                </div>
+                                <h3 class="ar-h4"><a href="https://arxiv.org/abs/2510.13778" target="_blank" rel="noopener noreferrer" class="card-title-link">InternVLA-M1</a></h3>
+                                <p class="card-desc">Spatially guided vision-language-action framework trained on 2.3M spatial reasoning samples (+14.6% SimplerEnv Google Robot, +20.6% unseen real-world objects).</p>
+                                <div class="card-body-foot">
+                                    <div class="chip-row" style="margin-top:0;">
+                                        <a href="https://arxiv.org/abs/2510.13778" target="_blank" rel="noopener noreferrer" class="ar-chip"><svg><use href="#ic-pdf"/></svg> Paper</a>
+                                        <a href="https://github.com/InternRobotics/InternVLA-M1" target="_blank" rel="noopener noreferrer" class="ar-chip"><svg><use href="#ic-github"/></svg> Code <span class="github-stars" data-repo="InternRobotics/InternVLA-M1"><svg class="star-icon" width="11" height="11"><use href="#ic-star"/></svg> 437</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="ar-panel ar-panel--sm ar-card report-card">
+                            <div class="ar-card-body">
+                                <div class="report-card-top">
+                                    <span class="report-index">TR // 03</span>
+                                    <span class="ar-tag ar-tag--venue">Tech Report</span>
+                                </div>
+                                <h3 class="ar-h4"><a href="https://arxiv.org/abs/2607.04434" target="_blank" rel="noopener noreferrer" class="card-title-link">RoboDojo</a></h3>
+                                <p class="card-desc">Unified sim-and-real benchmark for generalist manipulation policies spanning 42 simulation and 18 real-world tasks across 30 evaluated policies.</p>
+                                <div class="card-body-foot">
+                                    <div class="chip-row" style="margin-top:0;">
+                                        <a href="https://arxiv.org/abs/2607.04434" target="_blank" rel="noopener noreferrer" class="ar-chip"><svg><use href="#ic-pdf"/></svg> Paper</a>
+                                        <a href="https://github.com/RoboDojo-Benchmark/RoboDojo" target="_blank" rel="noopener noreferrer" class="ar-chip"><svg><use href="#ic-github"/></svg> Code <span class="github-stars" data-repo="RoboDojo-Benchmark/RoboDojo"><svg class="star-icon" width="11" height="11"><use href="#ic-star"/></svg> 874</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="ar-panel ar-panel--sm ar-card report-card">
+                            <div class="ar-card-body">
+                                <div class="report-card-top">
+                                    <span class="report-index">TR // 04</span>
+                                    <span class="ar-tag ar-tag--venue">Tech Report</span>
+                                </div>
+                                <h3 class="ar-h4">JoyAI-Series</h3>
+                                <p class="card-desc">Long-horizon audio-visual generation with cross-shot memory (Echo, Echo-1.5) and a unified model for image understanding, generation, and editing.</p>
+                                <div class="card-body-foot">
+                                    <div class="chip-row" style="margin-top:0;">
+                                        <a href="https://github.com/jd-opensource/JoyAI-Echo" target="_blank" rel="noopener noreferrer" class="ar-chip"><svg><use href="#ic-github"/></svg> JoyAI-Echo</a>
+                                        <a href="https://github.com/jd-opensource/JoyAI-Echo" target="_blank" rel="noopener noreferrer" class="ar-chip"><svg><use href="#ic-github"/></svg> Echo-1.5</a>
+                                        <a href="https://github.com/jd-opensource/JoyAI-Image" target="_blank" rel="noopener noreferrer" class="ar-chip"><svg><use href="#ic-github"/></svg> Image-Edit</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 03: Open-Source Projects -->
+            <section id="open-source" class="ar-wrap ar-section">
+                <header class="ar-section-head">
+                    <h2 class="ar-h2">Open-Source Projects</h2>
+                    <nav class="ar-rail" aria-label="Section index">
+                        <a href="#updates" title="Updates &amp; Writing" aria-label="Updates &amp; Writing"></a>
+                        <a href="#publications" title="Selected Research" aria-label="Selected Research"></a>
+                        <a href="#open-source" class="on" title="Open-Source Projects" aria-label="Open-Source Projects"></a>
+                        <a href="#experience" title="Experience" aria-label="Experience"></a>
+                        <a href="#service" title="Talks &amp; Service" aria-label="Talks &amp; Service"></a>
+                    </nav>
+                </header>
+
+                <div class="ar-grid-2">
+                    <article class="ar-panel ar-panel--sm ar-card">
+                        <div class="ar-screen">
+                            <div class="ar-screen-media">
+                                <img src="content/images/cyber_openworld.webp" alt="OpenWorld — cyberpunk 1-bit illustration" loading="eager" onerror="this.src='content/images/openworld_teaser.png'">
+                            </div>
+                            <span class="ar-capture" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                            <span class="ar-barcode" aria-hidden="true"></span>
+                        </div>
+                        <div class="ar-card-body">
+                            <div class="badge-row">
+                                <span class="ar-tag ar-tag--role">Core Contributor</span>
+                                <span class="ar-tag">Symbolic World</span>
+                            </div>
+                            <h3 class="ar-h4"><a href="https://openworldrpg.ai/" target="_blank" rel="noopener noreferrer" class="card-title-link">OpenWorld: A Large Symbolic World</a></h3>
+                            <p class="card-desc">Pixel-art open-world RPG in the browser with a data-driven engine and editor; language models can propose validated new rules at runtime.</p>
+                            <div class="card-body-foot">
+                                <div class="chip-row" style="margin-top:0;">
+                                    <a href="https://openworldrpg.ai/" target="_blank" rel="noopener noreferrer" class="ar-chip"><svg><use href="#ic-globe"/></svg> Project</a>
+                                    <a href="https://github.com/SihanXU/openworld" target="_blank" rel="noopener noreferrer" class="ar-chip"><svg><use href="#ic-github"/></svg> Code <span class="github-stars" data-repo="SihanXU/openworld"><svg class="star-icon" width="11" height="11"><use href="#ic-star"/></svg> 139</span></a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="ar-panel ar-panel--sm ar-card">
+                        <div class="ar-screen">
+                            <div class="ar-screen-media">
+                                <img src="content/images/cyber_ghost_bot.webp" alt="Ghost Bot — cyberpunk 1-bit illustration" loading="eager" onerror="this.src='content/images/ghost_bot_teaser.png'">
+                            </div>
+                            <span class="ar-capture" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                            <span class="ar-barcode" aria-hidden="true"></span>
+                        </div>
+                        <div class="ar-card-body">
+                            <div class="badge-row">
+                                <span class="ar-tag ar-tag--venue">Co-leader</span>
+                                <span class="ar-tag">LMMs-Lab</span>
+                            </div>
+                            <h3 class="ar-h4"><a href="https://agent.lmms-lab.com/" target="_blank" rel="noopener noreferrer" class="card-title-link">Ghost Bot: An Autonomous Agent That Lives and Grows with You</a></h3>
+                            <p class="card-desc">Autonomous local agent on The Harness with persistent memory, self-built skills, a zero-token reaction tree, and local automation with Claude Code, Codex, or any LLM.</p>
+                            <div class="card-body-foot">
+                                <div class="chip-row" style="margin-top:0;">
+                                    <a href="https://agent.lmms-lab.com/" target="_blank" rel="noopener noreferrer" class="ar-chip"><svg><use href="#ic-globe"/></svg> Project</a>
+                                    <a href="https://github.com/EvolvingLMMs-Lab/the-harness" target="_blank" rel="noopener noreferrer" class="ar-chip"><svg><use href="#ic-github"/></svg> Code <span class="github-stars" data-repo="EvolvingLMMs-Lab/the-harness"><svg class="star-icon" width="11" height="11"><use href="#ic-star"/></svg> 216</span></a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="ar-panel ar-panel--sm ar-card">
+                        <div class="ar-screen">
+                            <div class="ar-screen-media">
+                                <img src="content/images/cyber_omni_rewriter.webp" alt="Omni-Rewriter — cyberpunk 1-bit illustration" loading="eager" onerror="this.src='content/images/omni_rewriter_teaser.png'">
+                            </div>
+                            <span class="ar-capture" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                            <span class="ar-barcode" aria-hidden="true"></span>
+                        </div>
+                        <div class="ar-card-body">
+                            <div class="badge-row">
+                                <span class="ar-tag ar-tag--venue">Owner</span>
+                                <span class="ar-tag">Generation Workflow</span>
+                            </div>
+                            <h3 class="ar-h4"><a href="https://github.com/WayneJin0918/Omni-Rewriter" target="_blank" rel="noopener noreferrer" class="card-title-link">Omni-Rewriter</a></h3>
+                            <p class="card-desc">Agentic prompt-expansion harness for image and video generation, from demos to deployable workflows.</p>
+                            <div class="card-body-foot">
+                                <div class="chip-row" style="margin-top:0;">
+                                    <a href="https://github.com/WayneJin0918/Omni-Rewriter" target="_blank" rel="noopener noreferrer" class="ar-chip"><svg><use href="#ic-github"/></svg> Code <span class="github-stars" data-repo="WayneJin0918/Omni-Rewriter"><svg class="star-icon" width="11" height="11"><use href="#ic-star"/></svg> 92</span></a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="ar-panel ar-panel--sm ar-card">
+                        <div class="ar-screen">
+                            <div class="ar-screen-media">
+                                <img src="content/images/cyber_lmms_eval.webp" alt="LMMs-Lab cyberpunk logo for LMMs-Eval" loading="eager" onerror="this.src='content/images/lmms_lab_logo.png'">
+                            </div>
+                            <span class="ar-capture" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                            <span class="ar-barcode" aria-hidden="true"></span>
+                        </div>
+                        <div class="ar-card-body">
+                            <div class="badge-row">
+                                <span class="ar-tag ar-tag--role">Contributor</span>
+                                <span class="ar-tag">LMMs-Lab</span>
+                            </div>
+                            <h3 class="ar-h4"><a href="https://github.com/EvolvingLMMs-Lab/lmms-eval" target="_blank" rel="noopener noreferrer" class="card-title-link">LMMs-Eval</a></h3>
+                            <p class="card-desc">One-for-all multimodal evaluation toolkit across text, image, video, and audio tasks.</p>
+                            <div class="card-body-foot">
+                                <div class="chip-row" style="margin-top:0;">
+                                    <a href="https://github.com/EvolvingLMMs-Lab/lmms-eval" target="_blank" rel="noopener noreferrer" class="ar-chip"><svg><use href="#ic-github"/></svg> Code <span class="github-stars" data-repo="EvolvingLMMs-Lab/lmms-eval"><svg class="star-icon" width="11" height="11"><use href="#ic-star"/></svg> 4,528</span></a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Section 04: Experience -->
+            <section id="experience" class="ar-wrap ar-section">
+                <header class="ar-section-head">
+                    <h2 class="ar-h2">Experience</h2>
+                    <nav class="ar-rail" aria-label="Section index">
+                        <a href="#updates" title="Updates &amp; Writing" aria-label="Updates &amp; Writing"></a>
+                        <a href="#publications" title="Selected Research" aria-label="Selected Research"></a>
+                        <a href="#open-source" title="Open-Source Projects" aria-label="Open-Source Projects"></a>
+                        <a href="#experience" class="on" title="Experience" aria-label="Experience"></a>
+                        <a href="#service" title="Talks &amp; Service" aria-label="Talks &amp; Service"></a>
+                    </nav>
+                </header>
+
+                <div class="ar-ledger">
+                    <div class="ar-record">
+                        <span class="record-idx">01</span>
+                        <div class="record-main">
+                            <h3 class="record-title"><strong>On Leave</strong> · Medical Rest &amp; Recovery</h3>
+                            <div class="record-sub">Taking a break from research and internships due to illness</div>
+                        </div>
+                        <span class="record-date">Dec 2026 — Present</span>
+                    </div>
+                    <div class="ar-record">
+                        <span class="record-idx">02</span>
+                        <div class="record-main">
+                            <h3 class="record-title">Echo Team @ Joy Future Academy</h3>
+                            <div class="record-sub">Research Intern with Dr. Haoyang Huang · <strong>Top Genius Program</strong></div>
+                        </div>
+                        <span class="record-date">Nov 2025 — Dec 2026</span>
+                    </div>
+                    <div class="ar-record">
+                        <span class="record-idx">03</span>
+                        <div class="record-main">
+                            <h3 class="record-title">Shanghai Artificial Intelligence Laboratory, Intern Robotics</h3>
+                            <div class="record-sub">Research Intern with Dr. Yilun Chen</div>
+                        </div>
+                        <span class="record-date">May 2025 — Aug 2025</span>
+                    </div>
+                    <div class="ar-record">
+                        <span class="record-idx">04</span>
+                        <div class="record-main">
+                            <h3 class="record-title">New York University, Vision-X Lab</h3>
+                            <div class="record-sub">Research Intern with Prof. Saining Xie</div>
+                        </div>
+                        <span class="record-date">Feb 2024 — May 2025</span>
+                    </div>
+                    <div class="ar-record">
+                        <span class="record-idx">05</span>
+                        <div class="record-main">
+                            <h3 class="record-title">Westlake University, CAIRI Lab</h3>
+                            <div class="record-sub">Research Intern with Prof. Stan Z. Li, IEEE Fellow</div>
+                        </div>
+                        <span class="record-date">Apr 2023 — Feb 2024</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 05: Invited Talks & Community Service -->
+            <section id="service" class="ar-wrap ar-section">
+                <header class="ar-section-head">
+                    <h2 class="ar-h2">Talks &amp; Service</h2>
+                    <nav class="ar-rail" aria-label="Section index">
+                        <a href="#updates" title="Updates &amp; Writing" aria-label="Updates &amp; Writing"></a>
+                        <a href="#publications" title="Selected Research" aria-label="Selected Research"></a>
+                        <a href="#open-source" title="Open-Source Projects" aria-label="Open-Source Projects"></a>
+                        <a href="#experience" title="Experience" aria-label="Experience"></a>
+                        <a href="#service" class="on" title="Talks &amp; Service" aria-label="Talks &amp; Service"></a>
+                    </nav>
+                </header>
+
+                <div class="service-grid">
+                    <div id="talks" class="ar-plate service-plate">
+                        <div class="panel-header-bar">
+                            <span class="panel-label">Invited Talks</span>
+                            <span class="ar-meta">02 TALKS</span>
+                        </div>
+                        <div class="service-item">
+                            <div class="service-item-top">
+                                <span class="service-item-title">From Digital World to Physical Intelligence: Party After Frontier LLMs</span>
+                                <span class="ar-meta" style="white-space:nowrap;">SEP 2026</span>
+                            </div>
+                            <div class="service-item-meta">
+                                Invited by Dr. <a href="https://yilunchen.com/about/" target="_blank" rel="noopener noreferrer">Yilun Chen</a> · <a href="https://amap-cvlab.github.io/index.zh.html" target="_blank" rel="noopener noreferrer">Amap (Gaode), Alibaba</a>
+                            </div>
+                        </div>
+                        <div class="service-item">
+                            <div class="service-item-top">
+                                <span class="service-item-title">Our Vision is Dead?</span>
+                                <span class="ar-meta" style="white-space:nowrap;">OCT 2025</span>
+                            </div>
+                            <div class="service-item-meta">
+                                Invited by Prof. <a href="https://sse.cuhk.edu.cn/en/faculty/hanxiaoguang" target="_blank" rel="noopener noreferrer">Xiaoguang Han</a> · <a href="https://www.slai.edu.cn/" target="_blank" rel="noopener noreferrer">SLAI</a> (Shenzhen Loop Area Institute)
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="community" class="ar-plate service-plate">
+                        <div class="panel-header-bar">
+                            <span class="panel-label">Community &amp; Reviewing</span>
+                            <span class="ar-meta">03 ROLES</span>
+                        </div>
+                        <div class="service-item">
+                            <div class="service-item-top">
+                                <span class="service-item-title"><a href="https://lumina-embodied.ai" target="_blank" rel="noopener noreferrer">Lumina</a>, Cofounder</span>
+                                <span class="ar-tag ar-tag--role">Community</span>
+                            </div>
+                            <div class="service-item-meta">An embodied intelligence open-source community in China, dedicated to a more open and comprehensive embodied intelligence culture.</div>
+                        </div>
+                        <div class="service-item">
+                            <div class="service-item-top">
+                                <span class="service-item-title">Conference Reviewer</span>
+                                <span class="ar-meta">2024—2026</span>
+                            </div>
+                            <div class="service-item-meta">NeurIPS, ICML, ICLR (2025–2026); CVPR, ICCV, ECCV (2024–2026).</div>
+                        </div>
+                        <div class="service-item">
+                            <div class="service-item-top">
+                                <span class="service-item-title">Journal Reviewer</span>
+                                <span class="ar-meta">ONGOING</span>
+                            </div>
+                            <div class="service-item-meta">Pattern Recognition.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="ar-footer-wrap">
+            <div class="ar-wrap ar-footer">
+                <a href="#top" class="ar-brand" aria-label="Back to top">
+                    <span class="ar-monogram" aria-hidden="true">WJ</span>
+                    <span class="ar-brand-text">
+                        <span class="ar-brand-name">WEIYANG JIN</span>
+                        <span class="ar-brand-sub">HKU-MMLAB · ARCHIVE EDITION</span>
+                    </span>
+                </a>
+                <span class="ar-footer-copy">GitHub stars auto-refresh via API · Hong Kong SAR</span>
+                <div class="ar-footer-links">
+                    <a href="https://github.com/WayneJin0918/" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href="https://x.com/JinWeiyang18434" target="_blank" rel="noopener noreferrer">Twitter/X</a>
+                    <a href="mailto:wayneyjin@gmail.com">Email</a>
+                </div>
+            </div>
+            <div class="ar-wrap visitor-map-box" id="visitor-map-slot"></div>
+        </footer>
+    </div>
+
+    <!-- Core UI interactions run immediately, never blocked by third-party embeds -->
+    <script>
+        (function () {
+            /* Theme toggle (Pearl Light <-> Midnight Navy) */
+            function toggleTheme() {
+                var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+                document.documentElement.dataset.theme = next;
+                try { localStorage.setItem('wj-theme', next); } catch (e) {}
+            }
+
+            /* Research category filter tabs */
+            var tabs = Array.prototype.slice.call(document.querySelectorAll('.ar-tab[data-filter]'));
+            var groups = Array.prototype.slice.call(document.querySelectorAll('.research-group[data-group]'));
+            function applyResearchFilter(filter, shouldScroll) {
+                tabs.forEach(function (t) {
+                    t.setAttribute('aria-selected', String(t.getAttribute('data-filter') === filter));
+                });
+                var firstVisible = null;
+                groups.forEach(function (g) {
+                    var hidden = filter !== 'all' && g.getAttribute('data-group') !== filter;
+                    g.hidden = hidden;
+                    if (!hidden && !firstVisible) firstVisible = g;
+                });
+                if (shouldScroll && firstVisible && filter !== 'all') {
+                    var rect = firstVisible.getBoundingClientRect();
+                    if (rect.top < 0 || rect.top > window.innerHeight * 0.72) {
+                        firstVisible.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            }
+
+            /* Mobile menu */
+            var menuBtn = document.getElementById('menu-toggle');
+            var menu = document.getElementById('mobile-menu');
+            function closeMenu() {
+                if (!menu || !menuBtn) return;
+                menu.hidden = true;
+                menuBtn.setAttribute('aria-expanded', 'false');
+            }
+
+            /* Event delegation so clicks never miss */
+            document.addEventListener('click', function (e) {
+                var target = e.target;
+                if (!(target instanceof Element)) return;
+
+                if (target.closest('#theme-toggle')) {
+                    toggleTheme();
+                    return;
+                }
+
+                var tab = target.closest('.ar-tab[data-filter]');
+                if (tab) {
+                    applyResearchFilter(tab.getAttribute('data-filter'), true);
+                    return;
+                }
+
+                if (menuBtn && menu) {
+                    if (target.closest('#menu-toggle')) {
+                        var open = menu.hidden;
+                        menu.hidden = !open;
+                        menuBtn.setAttribute('aria-expanded', String(open));
+                        return;
+                    }
+                    if (!menu.hidden && (target.closest('#mobile-menu a') || !menu.contains(target))) {
+                        closeMenu();
+                    }
+                }
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && menu && !menu.hidden) {
+                    closeMenu();
+                    if (menuBtn) menuBtn.focus();
+                }
+            });
+
+            /* Blog views counter (supports per-post data-views-key) */
+            var viewNodes = document.querySelectorAll('[data-views]');
+            if (viewNodes.length) {
+                var viewGroups = {};
+                viewNodes.forEach(function (el) {
+                    var key = el.getAttribute('data-views-key') || 'native-ar-video-v2';
+                    if (!viewGroups[key]) viewGroups[key] = [];
+                    viewGroups[key].push(el);
+                });
+                Object.keys(viewGroups).forEach(function (key) {
+                    fetch('https://abacus.jasoncameron.dev/get/waynejin0918/' + encodeURIComponent(key))
+                        .then(function (res) { return res.json(); })
+                        .then(function (data) {
+                            if (typeof data.value !== 'number') return;
+                            var text = data.value.toLocaleString('en-US');
+                            viewGroups[key].forEach(function (el) {
+                                var label = el.getAttribute('data-views-label');
+                                el.textContent = label ? text + ' ' + label : text;
+                            });
+                        })
+                        .catch(function () {});
+                });
+            }
+
+            /* Live GitHub star counts with 24h cache */
+            var cacheKey = 'github-stars-v11';
+            var cacheTtl = 24 * 60 * 60 * 1000;
+            var starEls = Array.prototype.slice.call(document.querySelectorAll('.github-stars[data-repo]'));
+            var starSvg = '<svg class="star-icon" width="11" height="11"><use href="#ic-star"/></svg> ';
+
+            function renderStars(stars) {
+                starEls.forEach(function (el) {
+                    var repo = el.getAttribute('data-repo');
+                    if (typeof stars[repo] === 'number') {
+                        el.innerHTML = starSvg + stars[repo].toLocaleString();
+                    }
+                });
+            }
+
+            var hasFreshCache = false;
+            try {
+                var cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+                if (cached && Date.now() - cached.updatedAt < cacheTtl && cached.stars) {
+                    renderStars(cached.stars);
+                    hasFreshCache = true;
+                }
+            } catch (err) {}
+
+            if (!hasFreshCache) {
+                var repos = starEls.map(function (el) { return el.getAttribute('data-repo'); })
+                    .filter(function (repo, idx, all) { return all.indexOf(repo) === idx; });
+                Promise.all(repos.map(function (repo) {
+                    return fetch('https://api.github.com/repos/' + repo)
+                        .then(function (res) { return res.ok ? res.json() : null; })
+                        .then(function (data) {
+                            return data && typeof data.stargazers_count === 'number' ? [repo, data.stargazers_count] : null;
+                        })
+                        .catch(function () { return null; });
+                })).then(function (results) {
+                    var stars = {};
+                    results.forEach(function (entry) {
+                        if (entry) stars[entry[0]] = entry[1];
+                    });
+                    if (Object.keys(stars).length) {
+                        renderStars(stars);
+                        try { localStorage.setItem(cacheKey, JSON.stringify({ updatedAt: Date.now(), stars: stars })); } catch (e) {}
+                    }
+                }).catch(function () {});
+            }
+
+            /* Load third-party visitor map asynchronously after page load so it never blocks UI */
+            window.addEventListener('load', function () {
+                var slot = document.getElementById('visitor-map-slot');
+                if (!slot) return;
+                var s = document.createElement('script');
+                s.type = 'text/javascript';
+                s.id = 'mapmyvisitors';
+                s.async = true;
+                s.src = 'https://mapmyvisitors.com/map.js?cl=ffffff&w=200&t=n&d=brwlopD_X1SJb71ZKzhbbh4yHxbCpuxCc085RxIyWUc';
+                slot.appendChild(s);
+            });
+        })();
+    </script>
+    <script src="content/signal-sea.js?v=2" defer></script>
+</body>
+</html>
