@@ -335,7 +335,57 @@
         .publogo-report.publogo-contain {
             object-fit: contain;
         }
-        
+
+        /* Horizontal card grid for projects / tech reports */
+        .pub-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 28px 24px;
+            padding-top: 20px;
+        }
+
+        .pub-grid .publication {
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 0;
+            align-items: stretch;
+        }
+
+        .pub-grid .publogo,
+        .pub-grid .publogo-world,
+        .pub-grid .publogo-report {
+            width: 100%;
+            max-width: none;
+            height: auto;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .pub-grid .publogo-contain,
+        .pub-grid .publogo-report.publogo-contain {
+            object-fit: contain;
+            background: #f7f8fa;
+        }
+
+        .pub-grid .pub-content > strong {
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+        }
+
+        .pub-grid .pub-content .authors {
+            margin: 4px 0 8px;
+            font-size: 0.92rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .pub-grid .pub-content .affiliation {
+            margin-bottom: 8px;
+        }
+
         .publication:hover .publogo {
             transform: scale(1.02);
         }
@@ -665,6 +715,20 @@
             .publogo-report {
                 height: 190px;
             }
+
+            .pub-grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 28px;
+            }
+
+            .pub-grid .publication {
+                align-items: center;
+                text-align: center;
+            }
+
+            .pub-grid .pub-content .affiliation {
+                justify-content: center;
+            }
             
             .experience-item,
             .blog-item,
@@ -921,7 +985,7 @@
             <!-- ===== Technical Reports ===== -->
             <details class="category" open>
             <summary class="category-title"><i class="fas fa-file-alt cat-icon"></i> Technical Reports <span class="category-count">4</span><i class="fas fa-chevron-right chevron"></i></summary>
-            <div class="category-body">
+            <div class="category-body pub-grid">
 
             <div class="publication">
                 <img src="content/images/openwam_teaser.png" class="publogo publogo-report publogo-contain" alt="OpenWAM teaser" onerror="this.src='https://placehold.co/400x300/f0f2f5/888?text=OpenWAM'">
@@ -982,6 +1046,7 @@
         <!-- Open Source -->
         <section>
             <h2 id="open-source" class="section-title">Open-Source Projects</h2>
+            <div class="pub-grid">
 
             <div class="publication">
                 <img src="content/images/openworld_teaser.png" class="publogo publogo-report" alt="OpenWorld" onerror="this.src='https://placehold.co/400x300/f0f2f5/888?text=OpenWorld'">
@@ -1031,6 +1096,8 @@
                         <a href="https://github.com/EvolvingLMMs-Lab/lmms-eval" target="_blank"><i class="fab fa-github"></i> Code <span class="github-stars" data-repo="EvolvingLMMs-Lab/lmms-eval"><i class="fas fa-star"></i> 4,491</span></a>
                     </div>
                 </div>
+            </div>
+
             </div>
         </section>
 
