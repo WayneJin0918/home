@@ -443,6 +443,13 @@ img {
     background: var(--ar-surface);
 }
 
+.ar-theme svg,
+.ar-btn span,
+.ar-tab span,
+.ar-chip svg {
+    pointer-events: none;
+}
+
 .ar-theme-sun { display: block; }
 .ar-theme-moon { display: none; }
 :root[data-theme="light"] .ar-theme-moon { display: block; }
@@ -644,25 +651,13 @@ img {
     position: relative;
     aspect-ratio: 16 / 9;
     overflow: hidden;
-    background: var(--ar-bg);
+    background: #080c12;
     border-bottom: 1px solid var(--ar-line-soft);
 }
 
 .ar-screen--square {
     aspect-ratio: 1 / 1;
     border-bottom: 0;
-}
-
-.ar-screen--paper {
-    background: #ffffff;
-}
-
-.ar-screen--ghost {
-    background: #eff2f6;
-}
-
-.ar-screen--ghost .ar-screen-media img {
-    object-fit: contain;
 }
 
 .ar-screen-media {
@@ -679,14 +674,6 @@ img {
     object-fit: cover;
     object-position: center;
     transition: transform 280ms ease;
-}
-
-.ar-screen--paper .ar-screen-media {
-    padding: 10px;
-}
-
-.ar-screen--paper .ar-screen-media img {
-    object-fit: contain;
 }
 
 .ar-card:hover .ar-screen-media img,
@@ -741,18 +728,27 @@ img {
     background: var(--ar-line);
 }
 
+.ar-rail a,
 .ar-rail i {
-    width: 7px;
-    height: 7px;
+    display: block;
+    width: 8px;
+    height: 8px;
     border: 1px solid var(--ar-line);
+    transition: background 140ms ease, border-color 140ms ease, transform 140ms ease;
 }
 
-.ar-rail i.on {
+.ar-rail a:hover {
+    border-color: var(--ar-accent);
+    background: var(--ar-accent);
+    transform: scale(1.2);
+}
+
+.ar-rail .on {
     background: var(--ar-bright);
     border-color: var(--ar-bright);
 }
 
-.ar-rail i:last-child:not(.on) {
+.ar-rail > :last-child:not(.on) {
     border-color: var(--ar-magenta);
 }
 
@@ -1307,6 +1303,29 @@ img {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px;
+}
+
+.report-card .ar-card-body {
+    padding: 20px 22px 26px;
+    gap: 10px;
+}
+
+.report-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--ar-line-soft);
+}
+
+.report-index {
+    font-family: var(--ar-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--ar-accent);
+    white-space: nowrap;
 }
 
 .card-desc {

@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="content/archive-home.css">
+    <link rel="stylesheet" href="content/archive-home.css?v=2">
 </head>
 <body>
     <!-- Ambient LMMs-Lab Signal Sea, gradient veil, and subtle CRT glass -->
@@ -157,7 +157,7 @@
                     <div class="ar-panel">
                         <div class="ar-screen ar-screen--square">
                             <div class="ar-screen-media">
-                                <img src="content/images/photo.jpg" alt="Weiyang Jin" onerror="this.src='https://placehold.co/600x600/112332/69e5f3?text=WJ'">
+                                <img src="content/images/cyber_avatar.webp" alt="Weiyang Jin — 1-bit cyberpunk portrait" onerror="this.src='content/images/photo.jpg'">
                             </div>
                             <span class="ar-capture" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
                             <span class="ar-barcode" aria-hidden="true"></span>
@@ -174,7 +174,13 @@
             <section id="updates" class="ar-wrap ar-section">
                 <header class="ar-section-head">
                     <h2 class="ar-h2">Updates &amp; Writing</h2>
-                    <span class="ar-rail" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span>
+                    <nav class="ar-rail" aria-label="Section index">
+                        <a href="#updates" class="on" title="Updates &amp; Writing" aria-label="Updates &amp; Writing"></a>
+                        <a href="#publications" title="Selected Research" aria-label="Selected Research"></a>
+                        <a href="#open-source" title="Open-Source Projects" aria-label="Open-Source Projects"></a>
+                        <a href="#experience" title="Experience" aria-label="Experience"></a>
+                        <a href="#service" title="Talks &amp; Service" aria-label="Talks &amp; Service"></a>
+                    </nav>
                 </header>
 
                 <div class="updates-grid">
@@ -233,7 +239,13 @@
             <section id="publications" class="ar-wrap ar-section">
                 <header class="ar-section-head">
                     <h2 class="ar-h2">Selected Research</h2>
-                    <span class="ar-rail" aria-hidden="true"><i></i><i class="on"></i><i></i><i></i><i></i></span>
+                    <nav class="ar-rail" aria-label="Section index">
+                        <a href="#updates" title="Updates &amp; Writing" aria-label="Updates &amp; Writing"></a>
+                        <a href="#publications" class="on" title="Selected Research" aria-label="Selected Research"></a>
+                        <a href="#open-source" title="Open-Source Projects" aria-label="Open-Source Projects"></a>
+                        <a href="#experience" title="Experience" aria-label="Experience"></a>
+                        <a href="#service" title="Talks &amp; Service" aria-label="Talks &amp; Service"></a>
+                    </nav>
                 </header>
 
                 <div class="section-subbar">
@@ -248,7 +260,7 @@
                 </div>
 
                 <!-- Group: World Model -->
-                <div class="research-group" data-group="world">
+                <div class="research-group" id="group-world" data-group="world">
                     <div class="group-header">
                         <span class="group-label">01 // World Model</span>
                         <span class="group-rule"></span>
@@ -256,11 +268,12 @@
                     </div>
                     <div class="pub-stack">
                         <article class="pub-row">
-                            <div class="ar-screen ar-screen--paper">
+                            <div class="ar-screen">
                                 <div class="ar-screen-media">
-                                    <img src="content/images/mist_teaser.png" alt="MIST teaser" onerror="this.src='https://placehold.co/400x225/f0f2f5/888?text=MIST'">
+                                    <img src="content/images/cyber_mist.webp" alt="MIST — cyberpunk 1-bit illustration" loading="lazy" onerror="this.src='content/images/mist_teaser.png'">
                                 </div>
                                 <span class="ar-capture" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                                <span class="ar-barcode" aria-hidden="true"></span>
                             </div>
                             <div class="pub-body">
                                 <div class="badge-row">
@@ -280,11 +293,12 @@
                         </article>
 
                         <article class="pub-row">
-                            <div class="ar-screen ar-screen--paper">
+                            <div class="ar-screen">
                                 <div class="ar-screen-media">
-                                    <img src="content/images/echo_wm_official.jpg" alt="EchoWM teaser" onerror="this.src='https://placehold.co/400x225/f0f2f5/888?text=EchoWM'">
+                                    <img src="content/images/cyber_echowm.webp" alt="EchoWM — cyberpunk 1-bit illustration" loading="lazy" onerror="this.src='content/images/echo_wm_official.jpg'">
                                 </div>
                                 <span class="ar-capture" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                                <span class="ar-barcode" aria-hidden="true"></span>
                             </div>
                             <div class="pub-body">
                                 <div class="badge-row">
@@ -304,11 +318,12 @@
                         </article>
 
                         <article class="pub-row">
-                            <div class="ar-screen ar-screen--paper">
+                            <div class="ar-screen">
                                 <div class="ar-screen-media">
-                                    <img src="content/images/echo_memory_official.png" alt="Echo-Memory framework" onerror="this.src='https://placehold.co/400x225/f0f2f5/888?text=Echo-Memory'">
+                                    <img src="content/images/cyber_echo_memory.webp" alt="Echo-Memory — cyberpunk 1-bit illustration" loading="lazy" onerror="this.src='content/images/echo_memory_official.png'">
                                 </div>
                                 <span class="ar-capture" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                                <span class="ar-barcode" aria-hidden="true"></span>
                             </div>
                             <div class="pub-body">
                                 <div class="badge-row">
@@ -330,7 +345,7 @@
                 </div>
 
                 <!-- Group: Generative Models -->
-                <div class="research-group" data-group="gen">
+                <div class="research-group" id="group-gen" data-group="gen">
                     <div class="group-header">
                         <span class="group-label">02 // Generative Models</span>
                         <span class="group-rule"></span>
@@ -338,11 +353,12 @@
                     </div>
                     <div class="pub-stack">
                         <article class="pub-row">
-                            <div class="ar-screen ar-screen--paper">
+                            <div class="ar-screen">
                                 <div class="ar-screen-media">
-                                    <img src="content/images/universe.png" alt="UniVerse teaser" onerror="this.src='https://placehold.co/400x225/f0f2f5/888?text=UniVerse'">
+                                    <img src="content/images/cyber_universe.webp" alt="UniVerse — cyberpunk 1-bit illustration" loading="lazy" onerror="this.src='content/images/universe.png'">
                                 </div>
                                 <span class="ar-capture" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                                <span class="ar-barcode" aria-hidden="true"></span>
                             </div>
                             <div class="pub-body">
                                 <div class="badge-row">
@@ -360,11 +376,12 @@
                         </article>
 
                         <article class="pub-row">
-                            <div class="ar-screen ar-screen--paper">
+                            <div class="ar-screen">
                                 <div class="ar-screen-media">
-                                    <img src="content/images/wise_teaser.png" alt="WISE teaser" onerror="this.src='https://placehold.co/400x225/f0f2f5/888?text=WISE'">
+                                    <img src="content/images/cyber_wise.webp" alt="WISE — cyberpunk 1-bit illustration" loading="lazy" onerror="this.src='content/images/wise_teaser.png'">
                                 </div>
                                 <span class="ar-capture" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                                <span class="ar-barcode" aria-hidden="true"></span>
                             </div>
                             <div class="pub-body">
                                 <div class="badge-row">
@@ -382,11 +399,12 @@
                         </article>
 
                         <article class="pub-row">
-                            <div class="ar-screen ar-screen--paper">
+                            <div class="ar-screen">
                                 <div class="ar-screen-media">
-                                    <img src="content/images/srum_teaser.png" alt="SRUM teaser" onerror="this.src='https://placehold.co/400x225/f0f2f5/888?text=SRUM'">
+                                    <img src="content/images/cyber_srum.webp" alt="SRUM — cyberpunk 1-bit illustration" loading="lazy" onerror="this.src='content/images/srum_teaser.png'">
                                 </div>
                                 <span class="ar-capture" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                                <span class="ar-barcode" aria-hidden="true"></span>
                             </div>
                             <div class="pub-body">
                                 <div class="badge-row">
@@ -404,11 +422,12 @@
                         </article>
 
                         <article class="pub-row">
-                            <div class="ar-screen ar-screen--paper">
+                            <div class="ar-screen">
                                 <div class="ar-screen-media">
-                                    <img src="content/images/unisandbox.png" alt="UniSandBox teaser" onerror="this.src='https://placehold.co/400x225/f0f2f5/888?text=UniSandBox'">
+                                    <img src="content/images/cyber_unisandbox.webp" alt="UniSandBox — cyberpunk 1-bit illustration" loading="lazy" onerror="this.src='content/images/unisandbox.png'">
                                 </div>
                                 <span class="ar-capture" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                                <span class="ar-barcode" aria-hidden="true"></span>
                             </div>
                             <div class="pub-body">
                                 <div class="badge-row">
@@ -428,7 +447,7 @@
                 </div>
 
                 <!-- Group: Foundation Models -->
-                <div class="research-group" data-group="foundation">
+                <div class="research-group" id="group-foundation" data-group="foundation">
                     <div class="group-header">
                         <span class="group-label">03 // Foundation Models</span>
                         <span class="group-rule"></span>
@@ -436,11 +455,12 @@
                     </div>
                     <div class="pub-stack">
                         <article class="pub-row">
-                            <div class="ar-screen ar-screen--paper">
+                            <div class="ar-screen">
                                 <div class="ar-screen-media">
-                                    <img src="content/images/nepa.png" alt="NEPA teaser" onerror="this.src='https://placehold.co/400x225/f0f2f5/888?text=NEPA'">
+                                    <img src="content/images/cyber_nepa.webp" alt="NEPA — cyberpunk 1-bit illustration" loading="lazy" onerror="this.src='content/images/nepa.png'">
                                 </div>
                                 <span class="ar-capture" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                                <span class="ar-barcode" aria-hidden="true"></span>
                             </div>
                             <div class="pub-body">
                                 <div class="badge-row">
@@ -459,28 +479,22 @@
                     </div>
                 </div>
 
-                <!-- Group: Technical Reports -->
-                <div class="research-group" data-group="reports">
+                <!-- Group: Technical Reports (clean text-only archive cards) -->
+                <div class="research-group" id="group-reports" data-group="reports">
                     <div class="group-header">
                         <span class="group-label">04 // Technical Reports</span>
                         <span class="group-rule"></span>
                         <span class="group-count">04 REPORTS</span>
                     </div>
                     <div class="ar-grid-2">
-                        <article class="ar-panel ar-panel--sm ar-card">
-                            <div class="ar-screen ar-screen--paper">
-                                <div class="ar-screen-media">
-                                    <img src="content/images/openwam_teaser.png" alt="OpenWAM teaser" onerror="this.src='https://placehold.co/400x225/f0f2f5/888?text=OpenWAM'">
-                                </div>
-                                <span class="ar-capture" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-                                <span class="ar-barcode" aria-hidden="true"></span>
-                            </div>
+                        <article class="ar-panel ar-panel--sm ar-card report-card">
                             <div class="ar-card-body">
-                                <div class="badge-row">
+                                <div class="report-card-top">
+                                    <span class="report-index">TR // 01</span>
                                     <span class="ar-tag ar-tag--award">CoRL 2026 TAE Best Paper Award</span>
-                                    <span class="ar-tag">Tech Report</span>
                                 </div>
                                 <h3 class="ar-h4"><a href="https://arxiv.org/abs/2609.07398" target="_blank" rel="noopener noreferrer" class="card-title-link">OpenWAM</a></h3>
+                                <p class="card-desc">Open, modular stack turning world-action pretraining into controlled experiments; OpenWAM-α is pretrained on ~6,400 hours of egocentric human and robot data.</p>
                                 <div class="card-body-foot">
                                     <div class="chip-row" style="margin-top:0;">
                                         <a href="https://arxiv.org/abs/2609.07398" target="_blank" rel="noopener noreferrer" class="ar-chip"><svg><use href="#ic-pdf"/></svg> Paper</a>
@@ -491,19 +505,14 @@
                             </div>
                         </article>
 
-                        <article class="ar-panel ar-panel--sm ar-card">
-                            <div class="ar-screen ar-screen--paper">
-                                <div class="ar-screen-media">
-                                    <img src="content/images/intern_m1_teaser.png" alt="InternVLA-M1 teaser" onerror="this.src='https://placehold.co/400x225/f0f2f5/888?text=InternVLA-M1'">
-                                </div>
-                                <span class="ar-capture" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-                                <span class="ar-barcode" aria-hidden="true"></span>
-                            </div>
+                        <article class="ar-panel ar-panel--sm ar-card report-card">
                             <div class="ar-card-body">
-                                <div class="badge-row">
+                                <div class="report-card-top">
+                                    <span class="report-index">TR // 02</span>
                                     <span class="ar-tag ar-tag--venue">Tech Report</span>
                                 </div>
                                 <h3 class="ar-h4"><a href="https://arxiv.org/abs/2510.13778" target="_blank" rel="noopener noreferrer" class="card-title-link">InternVLA-M1</a></h3>
+                                <p class="card-desc">Spatially guided vision-language-action framework trained on 2.3M spatial reasoning samples (+14.6% SimplerEnv Google Robot, +20.6% unseen real-world objects).</p>
                                 <div class="card-body-foot">
                                     <div class="chip-row" style="margin-top:0;">
                                         <a href="https://arxiv.org/abs/2510.13778" target="_blank" rel="noopener noreferrer" class="ar-chip"><svg><use href="#ic-pdf"/></svg> Paper</a>
@@ -513,19 +522,14 @@
                             </div>
                         </article>
 
-                        <article class="ar-panel ar-panel--sm ar-card">
-                            <div class="ar-screen ar-screen--paper">
-                                <div class="ar-screen-media">
-                                    <img src="content/images/robodojo_official.png" alt="RoboDojo benchmark" onerror="this.src='https://placehold.co/400x225/f0f2f5/888?text=RoboDojo'">
-                                </div>
-                                <span class="ar-capture" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-                                <span class="ar-barcode" aria-hidden="true"></span>
-                            </div>
+                        <article class="ar-panel ar-panel--sm ar-card report-card">
                             <div class="ar-card-body">
-                                <div class="badge-row">
+                                <div class="report-card-top">
+                                    <span class="report-index">TR // 03</span>
                                     <span class="ar-tag ar-tag--venue">Tech Report</span>
                                 </div>
                                 <h3 class="ar-h4"><a href="https://arxiv.org/abs/2607.04434" target="_blank" rel="noopener noreferrer" class="card-title-link">RoboDojo</a></h3>
+                                <p class="card-desc">Unified sim-and-real benchmark for generalist manipulation policies spanning 42 simulation and 18 real-world tasks across 30 evaluated policies.</p>
                                 <div class="card-body-foot">
                                     <div class="chip-row" style="margin-top:0;">
                                         <a href="https://arxiv.org/abs/2607.04434" target="_blank" rel="noopener noreferrer" class="ar-chip"><svg><use href="#ic-pdf"/></svg> Paper</a>
@@ -535,19 +539,14 @@
                             </div>
                         </article>
 
-                        <article class="ar-panel ar-panel--sm ar-card">
-                            <div class="ar-screen">
-                                <div class="ar-screen-media">
-                                    <img src="content/images/joyecho15_official.jpg" alt="JoyAI-Series" onerror="this.src='https://placehold.co/400x225/f0f2f5/888?text=JoyAI-Series'">
-                                </div>
-                                <span class="ar-capture" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-                                <span class="ar-barcode" aria-hidden="true"></span>
-                            </div>
+                        <article class="ar-panel ar-panel--sm ar-card report-card">
                             <div class="ar-card-body">
-                                <div class="badge-row">
+                                <div class="report-card-top">
+                                    <span class="report-index">TR // 04</span>
                                     <span class="ar-tag ar-tag--venue">Tech Report</span>
                                 </div>
                                 <h3 class="ar-h4">JoyAI-Series</h3>
+                                <p class="card-desc">Long-horizon audio-visual generation with cross-shot memory (Echo, Echo-1.5) and a unified model for image understanding, generation, and editing.</p>
                                 <div class="card-body-foot">
                                     <div class="chip-row" style="margin-top:0;">
                                         <a href="https://github.com/jd-opensource/JoyAI-Echo" target="_blank" rel="noopener noreferrer" class="ar-chip"><svg><use href="#ic-github"/></svg> JoyAI-Echo</a>
@@ -565,14 +564,20 @@
             <section id="open-source" class="ar-wrap ar-section">
                 <header class="ar-section-head">
                     <h2 class="ar-h2">Open-Source Projects</h2>
-                    <span class="ar-rail" aria-hidden="true"><i></i><i></i><i class="on"></i><i></i><i></i></span>
+                    <nav class="ar-rail" aria-label="Section index">
+                        <a href="#updates" title="Updates &amp; Writing" aria-label="Updates &amp; Writing"></a>
+                        <a href="#publications" title="Selected Research" aria-label="Selected Research"></a>
+                        <a href="#open-source" class="on" title="Open-Source Projects" aria-label="Open-Source Projects"></a>
+                        <a href="#experience" title="Experience" aria-label="Experience"></a>
+                        <a href="#service" title="Talks &amp; Service" aria-label="Talks &amp; Service"></a>
+                    </nav>
                 </header>
 
                 <div class="ar-grid-2">
                     <article class="ar-panel ar-panel--sm ar-card">
-                        <div class="ar-screen ar-screen--paper">
+                        <div class="ar-screen">
                             <div class="ar-screen-media">
-                                <img src="content/images/openworld_teaser.png" alt="OpenWorld" onerror="this.src='https://placehold.co/400x225/f0f2f5/888?text=OpenWorld'">
+                                <img src="content/images/cyber_openworld.webp" alt="OpenWorld — cyberpunk 1-bit illustration" loading="lazy" onerror="this.src='content/images/openworld_teaser.png'">
                             </div>
                             <span class="ar-capture" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
                             <span class="ar-barcode" aria-hidden="true"></span>
@@ -594,9 +599,9 @@
                     </article>
 
                     <article class="ar-panel ar-panel--sm ar-card">
-                        <div class="ar-screen ar-screen--ghost">
+                        <div class="ar-screen">
                             <div class="ar-screen-media">
-                                <img src="content/images/ghost_bot_teaser.png" alt="Ghost Bot" onerror="this.src='https://placehold.co/400x225/f0f2f5/888?text=Ghost+Bot'">
+                                <img src="content/images/cyber_ghost_bot.webp" alt="Ghost Bot — cyberpunk 1-bit illustration" loading="lazy" onerror="this.src='content/images/ghost_bot_teaser.png'">
                             </div>
                             <span class="ar-capture" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
                             <span class="ar-barcode" aria-hidden="true"></span>
@@ -618,9 +623,9 @@
                     </article>
 
                     <article class="ar-panel ar-panel--sm ar-card">
-                        <div class="ar-screen ar-screen--paper">
+                        <div class="ar-screen">
                             <div class="ar-screen-media">
-                                <img src="content/images/omni_rewriter_teaser.png" alt="Omni-Rewriter" onerror="this.src='https://placehold.co/400x225/f0f2f5/888?text=Omni-Rewriter'">
+                                <img src="content/images/cyber_omni_rewriter.webp" alt="Omni-Rewriter — cyberpunk 1-bit illustration" loading="lazy" onerror="this.src='content/images/omni_rewriter_teaser.png'">
                             </div>
                             <span class="ar-capture" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
                             <span class="ar-barcode" aria-hidden="true"></span>
@@ -641,9 +646,9 @@
                     </article>
 
                     <article class="ar-panel ar-panel--sm ar-card">
-                        <div class="ar-screen ar-screen--paper">
+                        <div class="ar-screen">
                             <div class="ar-screen-media">
-                                <img src="content/images/lmms_lab_logo.png" alt="LMMs-Lab logo for LMMs-Eval" onerror="this.src='https://placehold.co/400x225/f0f2f5/888?text=LMMs-Eval'">
+                                <img src="content/images/cyber_lmms_eval.webp" alt="LMMs-Lab cyberpunk logo for LMMs-Eval" loading="lazy" onerror="this.src='content/images/lmms_lab_logo.png'">
                             </div>
                             <span class="ar-capture" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
                             <span class="ar-barcode" aria-hidden="true"></span>
@@ -669,7 +674,13 @@
             <section id="experience" class="ar-wrap ar-section">
                 <header class="ar-section-head">
                     <h2 class="ar-h2">Experience</h2>
-                    <span class="ar-rail" aria-hidden="true"><i></i><i></i><i></i><i class="on"></i><i></i></span>
+                    <nav class="ar-rail" aria-label="Section index">
+                        <a href="#updates" title="Updates &amp; Writing" aria-label="Updates &amp; Writing"></a>
+                        <a href="#publications" title="Selected Research" aria-label="Selected Research"></a>
+                        <a href="#open-source" title="Open-Source Projects" aria-label="Open-Source Projects"></a>
+                        <a href="#experience" class="on" title="Experience" aria-label="Experience"></a>
+                        <a href="#service" title="Talks &amp; Service" aria-label="Talks &amp; Service"></a>
+                    </nav>
                 </header>
 
                 <div class="ar-ledger">
@@ -720,7 +731,13 @@
             <section id="service" class="ar-wrap ar-section">
                 <header class="ar-section-head">
                     <h2 class="ar-h2">Talks &amp; Service</h2>
-                    <span class="ar-rail" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="on"></i></span>
+                    <nav class="ar-rail" aria-label="Section index">
+                        <a href="#updates" title="Updates &amp; Writing" aria-label="Updates &amp; Writing"></a>
+                        <a href="#publications" title="Selected Research" aria-label="Selected Research"></a>
+                        <a href="#open-source" title="Open-Source Projects" aria-label="Open-Source Projects"></a>
+                        <a href="#experience" title="Experience" aria-label="Experience"></a>
+                        <a href="#service" class="on" title="Talks &amp; Service" aria-label="Talks &amp; Service"></a>
+                    </nav>
                 </header>
 
                 <div class="service-grid">
@@ -799,66 +816,84 @@
                     <a href="mailto:wayneyjin@gmail.com">Email</a>
                 </div>
             </div>
-            <div class="ar-wrap visitor-map-box">
-                <script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?cl=ffffff&w=200&t=n&d=brwlopD_X1SJb71ZKzhbbh4yHxbCpuxCc085RxIyWUc"></script>
-            </div>
+            <div class="ar-wrap visitor-map-box" id="visitor-map-slot"></div>
         </footer>
     </div>
 
-    <script src="content/signal-sea.js" defer></script>
+    <!-- Core UI interactions run immediately, never blocked by third-party embeds -->
     <script>
         (function () {
             /* Theme toggle (Pearl Light <-> Midnight Navy) */
-            var themeBtn = document.getElementById('theme-toggle');
-            if (themeBtn) {
-                themeBtn.addEventListener('click', function () {
-                    var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-                    document.documentElement.dataset.theme = next;
-                    try { localStorage.setItem('wj-theme', next); } catch (e) {}
-                });
-            }
-
-            /* Mobile menu */
-            var menuBtn = document.getElementById('menu-toggle');
-            var menu = document.getElementById('mobile-menu');
-            if (menuBtn && menu) {
-                function closeMenu() {
-                    menu.hidden = true;
-                    menuBtn.setAttribute('aria-expanded', 'false');
-                }
-                menuBtn.addEventListener('click', function (e) {
-                    e.stopPropagation();
-                    var open = menu.hidden;
-                    menu.hidden = !open;
-                    menuBtn.setAttribute('aria-expanded', String(open));
-                });
-                menu.addEventListener('click', function (e) {
-                    if (e.target.closest('a')) closeMenu();
-                });
-                document.addEventListener('click', function (e) {
-                    if (!menu.hidden && !menu.contains(e.target) && e.target !== menuBtn) closeMenu();
-                });
-                document.addEventListener('keydown', function (e) {
-                    if (e.key === 'Escape' && !menu.hidden) {
-                        closeMenu();
-                        menuBtn.focus();
-                    }
-                });
+            function toggleTheme() {
+                var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+                document.documentElement.dataset.theme = next;
+                try { localStorage.setItem('wj-theme', next); } catch (e) {}
             }
 
             /* Research category filter tabs */
             var tabs = Array.prototype.slice.call(document.querySelectorAll('.ar-tab[data-filter]'));
             var groups = Array.prototype.slice.call(document.querySelectorAll('.research-group[data-group]'));
-            tabs.forEach(function (tab) {
-                tab.addEventListener('click', function () {
-                    var filter = tab.getAttribute('data-filter');
-                    tabs.forEach(function (t) {
-                        t.setAttribute('aria-selected', String(t === tab));
-                    });
-                    groups.forEach(function (g) {
-                        g.hidden = filter !== 'all' && g.getAttribute('data-group') !== filter;
-                    });
+            function applyResearchFilter(filter, shouldScroll) {
+                tabs.forEach(function (t) {
+                    t.setAttribute('aria-selected', String(t.getAttribute('data-filter') === filter));
                 });
+                var firstVisible = null;
+                groups.forEach(function (g) {
+                    var hidden = filter !== 'all' && g.getAttribute('data-group') !== filter;
+                    g.hidden = hidden;
+                    if (!hidden && !firstVisible) firstVisible = g;
+                });
+                if (shouldScroll && firstVisible && filter !== 'all') {
+                    var rect = firstVisible.getBoundingClientRect();
+                    if (rect.top < 0 || rect.top > window.innerHeight * 0.72) {
+                        firstVisible.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            }
+
+            /* Mobile menu */
+            var menuBtn = document.getElementById('menu-toggle');
+            var menu = document.getElementById('mobile-menu');
+            function closeMenu() {
+                if (!menu || !menuBtn) return;
+                menu.hidden = true;
+                menuBtn.setAttribute('aria-expanded', 'false');
+            }
+
+            /* Event delegation so clicks never miss */
+            document.addEventListener('click', function (e) {
+                var target = e.target;
+                if (!(target instanceof Element)) return;
+
+                if (target.closest('#theme-toggle')) {
+                    toggleTheme();
+                    return;
+                }
+
+                var tab = target.closest('.ar-tab[data-filter]');
+                if (tab) {
+                    applyResearchFilter(tab.getAttribute('data-filter'), true);
+                    return;
+                }
+
+                if (menuBtn && menu) {
+                    if (target.closest('#menu-toggle')) {
+                        var open = menu.hidden;
+                        menu.hidden = !open;
+                        menuBtn.setAttribute('aria-expanded', String(open));
+                        return;
+                    }
+                    if (!menu.hidden && (target.closest('#mobile-menu a') || !menu.contains(target))) {
+                        closeMenu();
+                    }
+                }
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && menu && !menu.hidden) {
+                    closeMenu();
+                    if (menuBtn) menuBtn.focus();
+                }
             });
 
             /* Blog views counter */
@@ -892,34 +927,50 @@
                 });
             }
 
+            var hasFreshCache = false;
             try {
                 var cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
                 if (cached && Date.now() - cached.updatedAt < cacheTtl && cached.stars) {
                     renderStars(cached.stars);
-                    return;
+                    hasFreshCache = true;
                 }
             } catch (err) {}
 
-            var repos = starEls.map(function (el) { return el.getAttribute('data-repo'); })
-                .filter(function (repo, idx, all) { return all.indexOf(repo) === idx; });
-            Promise.all(repos.map(function (repo) {
-                return fetch('https://api.github.com/repos/' + repo)
-                    .then(function (res) { return res.ok ? res.json() : null; })
-                    .then(function (data) {
-                        return data && typeof data.stargazers_count === 'number' ? [repo, data.stargazers_count] : null;
-                    })
-                    .catch(function () { return null; });
-            })).then(function (results) {
-                var stars = {};
-                results.forEach(function (entry) {
-                    if (entry) stars[entry[0]] = entry[1];
-                });
-                if (Object.keys(stars).length) {
-                    renderStars(stars);
-                    try { localStorage.setItem(cacheKey, JSON.stringify({ updatedAt: Date.now(), stars: stars })); } catch (e) {}
-                }
-            }).catch(function () {});
+            if (!hasFreshCache) {
+                var repos = starEls.map(function (el) { return el.getAttribute('data-repo'); })
+                    .filter(function (repo, idx, all) { return all.indexOf(repo) === idx; });
+                Promise.all(repos.map(function (repo) {
+                    return fetch('https://api.github.com/repos/' + repo)
+                        .then(function (res) { return res.ok ? res.json() : null; })
+                        .then(function (data) {
+                            return data && typeof data.stargazers_count === 'number' ? [repo, data.stargazers_count] : null;
+                        })
+                        .catch(function () { return null; });
+                })).then(function (results) {
+                    var stars = {};
+                    results.forEach(function (entry) {
+                        if (entry) stars[entry[0]] = entry[1];
+                    });
+                    if (Object.keys(stars).length) {
+                        renderStars(stars);
+                        try { localStorage.setItem(cacheKey, JSON.stringify({ updatedAt: Date.now(), stars: stars })); } catch (e) {}
+                    }
+                }).catch(function () {});
+            }
+
+            /* Load third-party visitor map asynchronously after page load so it never blocks UI */
+            window.addEventListener('load', function () {
+                var slot = document.getElementById('visitor-map-slot');
+                if (!slot) return;
+                var s = document.createElement('script');
+                s.type = 'text/javascript';
+                s.id = 'mapmyvisitors';
+                s.async = true;
+                s.src = 'https://mapmyvisitors.com/map.js?cl=ffffff&w=200&t=n&d=brwlopD_X1SJb71ZKzhbbh4yHxbCpuxCc085RxIyWUc';
+                slot.appendChild(s);
+            });
         })();
     </script>
+    <script src="content/signal-sea.js?v=2" defer></script>
 </body>
 </html>
