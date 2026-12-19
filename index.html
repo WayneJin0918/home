@@ -210,7 +210,13 @@
 
                             <article class="blog-entry">
                                 <div class="blog-entry-meta">
-                                    <span class="ar-tag ar-tag--role">New</span>
+                                    <span style="display:inline-flex;align-items:center;gap:10px;">
+                                        <span class="ar-tag ar-tag--role">New</span>
+                                        <span class="blog-views">
+                                            <svg width="13" height="13"><use href="#ic-eye"/></svg>
+                                            <span data-views="get" data-views-key="control-last-bullet" data-views-label="views">— views</span>
+                                        </span>
+                                    </span>
                                     <span class="ar-meta">18 DEC 2026</span>
                                 </div>
                                 <h3 class="blog-card-title">
@@ -233,7 +239,7 @@
                                 <div class="blog-entry-meta">
                                     <span class="blog-views">
                                         <svg width="13" height="13"><use href="#ic-eye"/></svg>
-                                        <span data-views="get" data-views-label="views">— views</span>
+                                        <span data-views="get" data-views-key="native-ar-video-v2" data-views-label="views">— views</span>
                                     </span>
                                     <span class="ar-meta">31 AUG 2026</span>
                                 </div>
@@ -935,20 +941,28 @@
                 }
             });
 
-            /* Blog views counter */
+            /* Blog views counter (supports per-post data-views-key) */
             var viewNodes = document.querySelectorAll('[data-views]');
             if (viewNodes.length) {
-                fetch('https://abacus.jasoncameron.dev/get/waynejin0918/native-ar-video-v2')
-                    .then(function (res) { return res.json(); })
-                    .then(function (data) {
-                        if (typeof data.value !== 'number') return;
-                        var text = data.value.toLocaleString('en-US');
-                        viewNodes.forEach(function (el) {
-                            var label = el.getAttribute('data-views-label');
-                            el.textContent = label ? text + ' ' + label : text;
-                        });
-                    })
-                    .catch(function () {});
+                var viewGroups = {};
+                viewNodes.forEach(function (el) {
+                    var key = el.getAttribute('data-views-key') || 'native-ar-video-v2';
+                    if (!viewGroups[key]) viewGroups[key] = [];
+                    viewGroups[key].push(el);
+                });
+                Object.keys(viewGroups).forEach(function (key) {
+                    fetch('https://abacus.jasoncameron.dev/get/waynejin0918/' + encodeURIComponent(key))
+                        .then(function (res) { return res.json(); })
+                        .then(function (data) {
+                            if (typeof data.value !== 'number') return;
+                            var text = data.value.toLocaleString('en-US');
+                            viewGroups[key].forEach(function (el) {
+                                var label = el.getAttribute('data-views-label');
+                                el.textContent = label ? text + ' ' + label : text;
+                            });
+                        })
+                        .catch(function () {});
+                });
             }
 
             /* Live GitHub star counts with 24h cache */
