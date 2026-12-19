@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="content/archive-home.css?v=2">
+    <link rel="stylesheet" href="content/archive-home.css?v=3">
 </head>
 <body>
     <!-- Ambient LMMs-Lab Signal Sea, gradient veil, and subtle CRT glass -->
@@ -141,7 +141,7 @@
                         <a href="https://scholar.google.com/citations?user=cazmdIMAAAAJ&hl=zh-TW" target="_blank" rel="noopener noreferrer" class="ar-link">Scholar <span class="ar-arrow" aria-hidden="true">↗</span></a>
                         <a href="https://x.com/JinWeiyang18434" target="_blank" rel="noopener noreferrer" class="ar-link">Twitter/X <span class="ar-arrow" aria-hidden="true">↗</span></a>
                         <a href="https://www.xiaohongshu.com/user/profile/647957f30000000011003aab" target="_blank" rel="noopener noreferrer" class="ar-link">小红书 <span class="ar-arrow" aria-hidden="true">↗</span></a>
-                        <a href="https://waynejin0918.github.io/how-far-native-ar-video/" target="_blank" rel="noopener noreferrer" class="ar-link">Blog <span class="ar-arrow" aria-hidden="true">↗</span></a>
+                        <a href="#blog" class="ar-link">Blog <span class="ar-arrow" aria-hidden="true">↗</span></a>
                     </div>
                 </div>
 
@@ -179,9 +179,10 @@
                     <div class="ar-plate news-plate">
                         <div class="panel-header-bar">
                             <span class="panel-label">News Log</span>
-                            <span class="ar-meta">15 ENTRIES · 2025—2026</span>
+                            <span class="ar-meta">16 ENTRIES · 2025—2026</span>
                         </div>
                         <ul class="news-list">
+                            <li class="news-item"><span class="news-date">2026/12</span><span>New blog post: <a href="https://waynejin0918.github.io/control-last-bullet-blog/" target="_blank" rel="noopener noreferrer">Control Is the Last Bullet Killing Conditioned Video World Models</a>.</span></li>
                             <li class="news-item"><span class="news-date">2026/12</span><span><strong>Echo-RoboWorld</strong> released: <a href="https://arxiv.org/abs/2612.18985" target="_blank" rel="noopener noreferrer">Action-Conditioned Video World Model as a Generalist Robotic Data Platform</a> (<a href="https://waynejin0918.github.io/echo-roboworld-page/" target="_blank" rel="noopener noreferrer">project</a>, <a href="https://github.com/WayneJin0918/Echo-RoboWorld" target="_blank" rel="noopener noreferrer">code</a>).</span></li>
                             <li class="news-item"><span class="news-date">2026/11</span><span><strong>OpenWAM</strong> received the <strong>CoRL 2026 TAE Best Paper Award</strong>.</span></li>
                             <li class="news-item"><span class="news-date">2026/10</span><span><strong>MIST</strong> released: <a href="https://arxiv.org/abs/2610.23542" target="_blank" rel="noopener noreferrer">Execution Before Memory</a> (<a href="https://hku-mmlab.github.io/MIST/" target="_blank" rel="noopener noreferrer">project</a>, <a href="https://github.com/HKU-MMLab/MIST" target="_blank" rel="noopener noreferrer">code</a>).</span></li>
@@ -200,31 +201,59 @@
                         </ul>
                     </div>
 
-                    <article id="blog" class="ar-panel ar-panel--sm ar-card blog-card">
+                    <div id="blog" class="ar-panel ar-panel--sm ar-card blog-card">
                         <div class="blog-card-body">
                             <div class="panel-header-bar">
-                                <span class="panel-label">Featured Note</span>
-                                <span class="ar-meta">31 AUG 2026</span>
+                                <span class="panel-label">Blog &amp; Notes</span>
+                                <span class="ar-meta">02 POSTS</span>
                             </div>
-                            <h3 class="blog-card-title">
-                                <a href="https://waynejin0918.github.io/how-far-native-ar-video/" target="_blank" rel="noopener noreferrer">
-                                    How Far Are We from a Native Autoregressive Video Model?
-                                </a>
-                            </h3>
-                            <p class="ar-copy" style="font-size:14.5px;">
-                                A note on what native autoregression should mean for video, and how far current stacks still are from that definition.
-                            </p>
-                            <div class="blog-card-foot">
-                                <span class="blog-views">
-                                    <svg width="14" height="14"><use href="#ic-eye"/></svg>
-                                    <span data-views="get" data-views-label="views">— views</span>
-                                </span>
-                                <a href="https://waynejin0918.github.io/how-far-native-ar-video/" target="_blank" rel="noopener noreferrer" class="ar-link ar-link--accent" style="padding:4px 0;">
-                                    Read note <span class="ar-arrow" aria-hidden="true">↗</span>
-                                </a>
-                            </div>
+
+                            <article class="blog-entry">
+                                <div class="blog-entry-meta">
+                                    <span class="ar-tag ar-tag--role">New</span>
+                                    <span class="ar-meta">18 DEC 2026</span>
+                                </div>
+                                <h3 class="blog-card-title">
+                                    <a href="https://waynejin0918.github.io/control-last-bullet-blog/" target="_blank" rel="noopener noreferrer">
+                                        Control Is the Last Bullet Killing Conditioned Video World Models
+                                    </a>
+                                </h3>
+                                <p class="blog-entry-desc">
+                                    Written after Echo-RoboWorld: why conditioned video world models stall on control, and how Code Video and Code World Models resolve it.
+                                </p>
+                                <div class="blog-card-foot">
+                                    <span class="ar-meta">EMBODIED WORLD MODELS</span>
+                                    <a href="https://waynejin0918.github.io/control-last-bullet-blog/" target="_blank" rel="noopener noreferrer" class="ar-link ar-link--accent" style="padding:2px 0;font-size:13px;">
+                                        Read note <span class="ar-arrow" aria-hidden="true">↗</span>
+                                    </a>
+                                </div>
+                            </article>
+
+                            <article class="blog-entry">
+                                <div class="blog-entry-meta">
+                                    <span class="blog-views">
+                                        <svg width="13" height="13"><use href="#ic-eye"/></svg>
+                                        <span data-views="get" data-views-label="views">— views</span>
+                                    </span>
+                                    <span class="ar-meta">31 AUG 2026</span>
+                                </div>
+                                <h3 class="blog-card-title">
+                                    <a href="https://waynejin0918.github.io/how-far-native-ar-video/" target="_blank" rel="noopener noreferrer">
+                                        How Far Are We from a Native Autoregressive Video Model?
+                                    </a>
+                                </h3>
+                                <p class="blog-entry-desc">
+                                    A note on what native autoregression should mean for video, and how far current stacks still are from that definition.
+                                </p>
+                                <div class="blog-card-foot">
+                                    <span class="ar-meta">VIDEO MODELS</span>
+                                    <a href="https://waynejin0918.github.io/how-far-native-ar-video/" target="_blank" rel="noopener noreferrer" class="ar-link ar-link--accent" style="padding:2px 0;font-size:13px;">
+                                        Read note <span class="ar-arrow" aria-hidden="true">↗</span>
+                                    </a>
+                                </div>
+                            </article>
                         </div>
-                    </article>
+                    </div>
                 </div>
             </section>
 
